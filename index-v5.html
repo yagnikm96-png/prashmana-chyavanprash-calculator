@@ -1117,6 +1117,16 @@
       margin-top: 4px;
     }
 
+    footer .legal-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      max-width: 820px;
+      margin: 7px auto 0;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      line-height: 1.45;
+    }
+
     /* Toast */
     #toast {
       position: fixed;
@@ -1252,6 +1262,11 @@
         padding: 8px 0 0;
         border-top: 1.5px solid #8c3116;
         page-break-inside: avoid;
+      }
+      footer .legal-note {
+        font-size: 8px;
+        margin-top: 4px;
+        padding-top: 4px;
       }
     }
   </style>
@@ -1570,6 +1585,7 @@
   <footer>
     <div class="author">Dr. Yagnik Mundadiya - Dept of RSBK (Ayurveda)</div>
     <div class="disclaimer" id="footerSub">PrashMana Classical Chyavanprash Calculator • Academic &amp; Ayurvedic Pharmacy Standard</div>
+    <div class="legal-note" id="footerLegal">Disclaimer: Intended solely for academic training and classical pharmaceutical reference. Actual batch preparation and quality control should be carried out under the supervision of a qualified Ayurveda physician or licensed pharmacist.</div>
   </footer>
 
   <div id="toast">Copied</div>
@@ -1579,9 +1595,9 @@
     // EASY CONFIGURATION — Update these 3 lines with your personal links
     // =========================================================================
     const APP_CONFIG = {
-      feedbackFormUrl: "https://forms.gle/YOUR-FEEDBACK-FORM-LINK",
-      contactUrl: "mailto:your.email@example.com?subject=PrashMana%20Custom%20SOP%20%26%20Collaboration",
-      doi: "" // Paste your Zenodo DOI here once generated, e.g. "10.5281/zenodo.1234567"
+      feedbackFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdv51GvYCxi849Z2bblG8u0oed2TrZivkQ8044N9o2C0gUBWQ/viewform",
+      contactUrl: "mailto:yagnikm96@gmail.com?subject=PrashMana%20Custom%20SOP%20%26%20Collaboration",
+      doi: "https://doi.org/10.5281/zenodo.24837799"
     };
 
     // Silent background shelf-life protection limit for large hybrid fruits
@@ -1720,6 +1736,7 @@
         toastConfigFeedback: "Please add your Google Form link in APP_CONFIG.",
         toastConfigContact: "Please add your Email or WhatsApp link in APP_CONFIG.",
         footerSub: "PrashMana Classical Chyavanprash Calculator • Academic & Ayurvedic Pharmacy Standard",
+        footerLegal: "Disclaimer: Intended solely for academic training and classical pharmaceutical reference. Actual batch preparation and quality control should be carried out under the supervision of a qualified Ayurveda physician or licensed pharmacist.",
         toastCopied: "Batch summary copied!",
         unitG: "g", unitML: "mL", unitKg: "kg", unitL: "L",
         stages: { base: "1. Base", bharjana: "2. Bharjana", paka: "3. Paka", prakshepa: "4. Prakshepa", sheeta: "5. Sheeta" },
@@ -1862,6 +1879,7 @@
         toastConfigFeedback: "कृपया APP_CONFIG में अपना Google Form लिंक जोड़ें।",
         toastConfigContact: "कृपया APP_CONFIG में अपना ईमेल या व्हाट्सऐप लिंक जोड़ें।",
         footerSub: "प्रशमान शास्त्रीय च्यवनप्राश कैलकुलेटर • शैक्षणिक एवं प्रामाणिक आयुर्वेदिक औषध निर्माण हेतु",
+        footerLegal: "अस्वीकरण: यह उपकरण केवल शैक्षणिक प्रशिक्षण एवं शास्त्रीय औषध निर्माण संदर्भ हेतु है। वास्तविक औषध निर्माण एवं गुणवत्ता नियंत्रण योग्य आयुर्वेद चिकित्सक अथवा अधिकृत फार्मासिस्ट के मार्गदर्शन में ही किया जाना चाहिए।",
         toastCopied: "बैच विवरण कॉपी हो गया!",
         unitG: "ग्राम", unitML: "मि.ली.", unitKg: "किग्रा", unitL: "लीटर",
         stages: { base: "1. आधार", bharjana: "2. भर्जन", paka: "3. पाक", prakshepa: "4. प्रक्षेप", sheeta: "5. शीतल" },
@@ -2004,6 +2022,7 @@
         toastConfigFeedback: "કૃપા કરીને APP_CONFIG માં તમારી Google Form લિંક ઉમેરો.",
         toastConfigContact: "કૃપા કરીને APP_CONFIG માં તમારો ઈમેલ અથવા વોટ્સએપ લિંક ઉમેરો.",
         footerSub: "પ્રશમાન શાસ્ત્રીય ચ્યવનપ્રાશ કેલ્ક્યુલેટર • શૈક્ષણિક અને પ્રામાણિક આયુર્વેદિક ઔષધ નિર્માણ માટે",
+        footerLegal: "અસ્વીકરણ: આ સાધન માત્ર શૈક્ષણિક તાલીમ અને શાસ્ત્રીય ઔષધ નિર્માણના સંદર્ભ માટે છે. વાસ્તવિક ઔષધ નિર્માણ અને ગુણવત્તા નિયંત્રણ લાયકાત ધરાવતા આયુર્વેદ ચિકિત્સક અથવા અધિકૃત ફાર્માસિસ્ટના માર્ગદર્શન હેઠળ જ કરવું જોઈએ.",
         toastCopied: "બેચ વિગત કોપી થઈ ગઈ!",
         unitG: "ગ્રામ", unitML: "મિ.લિ.", unitKg: "કિલો", unitL: "લિટર",
         stages: { base: "1. આધાર", bharjana: "2. ભર્જન", paka: "3. પાક", prakshepa: "4. પ્રક્ષેપ", sheeta: "5. શીતળ" },
@@ -2134,7 +2153,7 @@
         "sec3Sub", "btnAllDry", "btnDefFresh", "thKName", "thKNote", "thKForm", "thKG", "thKKg",
         "costSub", "btnResetRates", "thCIng", "thCQty", "thCRate", "thCTot",
         "helpTitle", "btnHelpClose",
-        "printMasterTitle", "printKwathaTitle", "printCostTitle", "citeTitle", "btnCopyCite", "fbTitle", "fbDesc", "btnFeedback", "collabText", "btnCollab", "footerSub"
+        "printMasterTitle", "printKwathaTitle", "printCostTitle", "citeTitle", "btnCopyCite", "fbTitle", "fbDesc", "btnFeedback", "collabText", "btnCollab", "footerSub", "footerLegal"
       ];
       ids.forEach(id => {
         const el = document.getElementById(id);
