@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrashMana — Classical Chyavanprash Calculator | Dr. Yagnik Mundadiya</title>
+  <meta name="description" content="Classical Chyavanprash Proportion Calculator based on Sharangadhara and Charaka Samhita by Dr. Yagnik Mundadiya, Dept. of RSBK (Ayurveda)." />
+  <style>
+    :root {
+      /* Tamra & Bhojpatra Palette */
+      --bg: #faf7f2;
+      --surface: #fffdf9;
+      --surface-soft: #f5efe6;
+      --primary: #8c3116;
+      --primary-dark: #6b220d;
+      --primary-soft: #f6e7df;
+      --brass: #b45309;
+      --brass-soft: #fef3dc;
+      --text: #1c1917;
+      --muted: #6b5e53;
+      --border: #e5d8c5;
+      --border-strong: #d4bfa4;
+      --ok-bg: #e7f2ea;
+      --ok-text: #1e5631;
+      --warn-bg: #fcebd2;
+      --warn-text: #92400e;
+      --radius: 12px;
+      --shadow: 0 2px 12px rgba(92, 41, 18, 0.06);
+
+      /* Composition Bar Palette */
+      --seg-amla: #8c3116;
+      --seg-sharkara: #c77d1e;
+      --seg-sneha: #dfa33e;
+      --seg-madhu: #a85524;
+      --seg-kwatha: #5b6d49;
+      --seg-prakshepa: #7c4d3e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Gujarati", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 36px;
+    }
+
+    /* Editorial Top Bar */
+    header {
+      background: var(--surface);
+      border-top: 4px solid var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      box-shadow: 0 2px 10px rgba(92, 41, 18, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff8ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(140, 49, 22, 0.22);
+    }
+
+    .brand h1 {
+      font-family: Georgia, "Times New Roman", "Noto Serif Devanagari", "Noto Serif Gujarati", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 0.1px;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Language Pill Switcher */
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 99px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 1px 4px rgba(140, 49, 22, 0.25);
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary-dark);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover { background: var(--primary-soft); }
+
+    .btn-help {
+      background: var(--brass-soft);
+      color: #7c3807;
+      border-color: #dfbe89;
+    }
+    .btn-help:hover { background: #fae4bc; }
+
+    .btn-wa {
+      background: #1f7a44;
+      color: #fff;
+    }
+    .btn-wa:hover { background: #186236; }
+
+    .btn-xs {
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-xs:hover { background: var(--primary-soft); }
+
+    /* Split-Screen Studio Shell */
+    .studio-shell {
+      max-width: 1280px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Left Sticky Control Panel */
+    .control-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 16px;
+    }
+
+    .panel-head {
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .panel-head h2 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 0.2px;
+    }
+
+    .panel-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Segmented Controls */
+    .seg-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .seg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .seg-btn {
+      padding: 10px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .seg-btn strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .seg-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .seg-btn.active strong { color: var(--primary-dark); }
+
+    /* Mode Switch */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 8px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 1px 4px rgba(140, 49, 22, 0.22);
+    }
+
+    /* Fields */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .field input, .field select {
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--brass-soft);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #451a03;
+      width: 100%;
+    }
+
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fffdf7;
+    }
+
+    /* Quick Preset Chips */
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .preset-chip {
+      flex: 1;
+      padding: 5px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .preset-chip:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .preset-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Inline 10-Amla Helper */
+    .inline-helper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .inline-helper input {
+      width: 82px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+    }
+
+    /* Costing Toggle Switch Row */
+    .cost-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cost-toggle-row span {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .switch {
+      position: relative;
+      width: 42px;
+      height: 23px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cbbba6;
+      border-radius: 99px;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .slider { background: var(--primary); }
+    .switch input:checked + .slider::before { transform: translateX(19px); }
+
+    /* Right Workspace */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi.highlight {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #fffdf9 0%, #fbf1eb 100%);
+    }
+
+    .kpi-label {
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 3px;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-info { background: var(--primary-soft); color: var(--primary-dark); }
+
+    /* Slim Composition Bar + Weighing Progress Card */
+    .status-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .comp-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .comp-bar {
+      width: 100%;
+      height: 11px;
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface-soft);
+      gap: 1.5px;
+    }
+
+    .comp-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .comp-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .progress-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 120px;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brass) 0%, var(--primary) 100%);
+      border-radius: 99px;
+      transition: width 0.22s ease;
+      width: 0%;
+    }
+
+    .progress-text {
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    /* Optional Live Cost Banner */
+    .cost-banner {
+      display: none;
+      background: linear-gradient(135deg, #6b220d 0%, #8c3116 100%);
+      color: #fff8ee;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .cost-banner.show { display: grid; }
+
+    .cost-stat small {
+      display: block;
+      font-size: 0.72rem;
+      color: #f3d6c4;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .cost-stat strong {
+      display: block;
+      font-size: 1.24rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Workspace Tabs */
+    .tab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .tab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 8px 0;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 15px;
+      border-radius: 9px 9px 0 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.16s ease;
+      position: relative;
+      top: 1px;
+    }
+
+    .tab-btn:hover { color: var(--primary-dark); }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      border-color: var(--border);
+    }
+
+    .tab-count {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-size: 0.71rem;
+      font-weight: 800;
+    }
+
+    .tab-btn.hidden { display: none; }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .pane-toolbar {
+      padding: 11px 14px;
+      background: #fdfaf5;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pane-toolbar .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .kwatha-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .search-box {
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.81rem;
+      min-width: 165px;
+      background: #fff;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th {
+      background: var(--primary-dark);
+      color: #fff8ee;
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #eee4d8;
+      vertical-align: middle;
+    }
+
+    tr:nth-child(even) td { background: #fdfbf7; }
+
+    tr.weighed td {
+      background: #f4efe8 !important;
+      color: #93867a;
+    }
+
+    tr.weighed td strong, tr.weighed td .qty-strong {
+      color: #8c7d70;
+      text-decoration: line-through;
+    }
+
+    .chk-cell {
+      width: 36px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .tick-box {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .qty-strong {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+    }
+
+    .bot-name {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .stage-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .total-row td {
+      background: var(--surface-soft) !important;
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-top: 2px solid var(--primary);
+    }
+
+    /* Dry / Fresh Toggle Pill */
+    .form-toggle {
+      display: inline-flex;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+
+    .form-toggle button {
+      border: none;
+      padding: 4px 8px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+      color: var(--muted);
+    }
+
+    .form-toggle button.active-dry {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .form-toggle button.active-fresh {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    /* Rate Input inside Costing Tab */
+    .rate-input {
+      width: 92px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--brass-soft);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #451a03;
+      text-align: right;
+    }
+
+    .rate-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    /* How to Use Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.52);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 36px rgba(28, 25, 23, 0.25);
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-head h3 {
+      font-family: Georgia, "Times New Roman", "Noto Serif Devanagari", "Noto Serif Gujarati", serif;
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      font-size: 1.35rem;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .modal-close:hover { background: var(--primary-soft); color: var(--primary-dark); }
+
+    .modal-body {
+      padding: 16px 18px 18px;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      background: #fdfaf5;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-text strong {
+      display: block;
+      font-size: 0.87rem;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+
+    .step-text p {
+      font-size: 0.81rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .modal-foot {
+      padding: 11px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    
+    /* Academic Strip (How to Cite + Feedback) */
+    .academic-strip {
+      max-width: 1280px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+    }
+
+    .cite-card, .feedback-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .feedback-card {
+      border-left-color: var(--brass);
+    }
+
+    .strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .strip-head h3 {
+      font-family: Georgia, "Times New Roman", "Noto Serif Devanagari", "Noto Serif Gujarati", serif;
+      font-size: 0.94rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .cite-text {
+      font-size: 0.8rem;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 9px 11px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .feedback-desc {
+      font-size: 0.81rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .btn-feedback {
+      align-self: flex-start;
+      background: var(--brass-soft);
+      color: #7c3807;
+      border: 1px solid #dfbe89;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .btn-feedback:hover {
+      background: #fae4bc;
+      border-color: var(--brass);
+    }
+
+    /* Subtle Professional Collaboration / SOP Line */
+    .collab-bar {
+      max-width: 1280px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+
+    .collab-inner {
+      background: linear-gradient(90deg, #fbf4ea 0%, #fffdf9 50%, #fbf4ea 100%);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 12px;
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .collab-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: var(--primary-soft);
+      border: 1px solid #e2c5b6;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.16s ease;
+    }
+    .collab-link:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    @media (max-width: 820px) {
+      .academic-strip { grid-template-columns: 1fr; }
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1280px;
+      margin: 26px auto 0;
+      padding: 16px;
+      text-align: center;
+      border-top: 2px solid var(--primary);
+      color: var(--primary-dark);
+    }
+
+    footer .author {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    footer .disclaimer {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary-dark);
+      color: #fff8ee;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 999;
+    }
+    #toast.show { opacity: 1; }
+
+    /* Print-Only BMR Elements */
+    .print-only { display: none; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .studio-shell { grid-template-columns: 1fr; }
+      .control-panel { position: static; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .header-controls { width: 100%; justify-content: space-between; }
+      .action-group { width: 100%; }
+      .action-group .btn { flex: 1 1 auto; justify-content: center; }
+      .cost-banner { grid-template-columns: 1fr; }
+      .brand h1 { font-size: 1.18rem; }
+    }
+
+    /* Compact 2-Page BMR Print / PDF Stylesheet */
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #fff; padding: 0; font-size: 10px; color: #111; }
+      header {
+        border-top: 3px solid #8c3116;
+        border-bottom: 1.5px solid #8c3116;
+        box-shadow: none;
+        padding: 6px 0 8px;
+      }
+      .brand-mark, .header-controls, .control-panel, .status-strip, .tab-nav, .pane-toolbar, .no-print, .modal-backdrop, #toast {
+        display: none !important;
+      }
+      .print-only { display: block !important; }
+      .studio-shell { display: block; max-width: 100%; margin: 8px 0 0; padding: 0; }
+      .kpi-grid { display: none !important; }
+      .bmr-header {
+        border: 1.5px solid #8c3116;
+        border-radius: 6px;
+        padding: 8px 10px;
+        margin-bottom: 10px;
+        background: #faf7f2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .bmr-fill-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 6px;
+        margin-bottom: 6px;
+        border-bottom: 1px dashed #c9b59c;
+        font-size: 10px;
+      }
+      .bmr-stats-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        font-size: 10px;
+      }
+      .tab-card { border: none; box-shadow: none; }
+      .tab-pane { display: block !important; margin-bottom: 12px; }
+      #paneCost { display: none !important; }
+      body.print-with-cost #paneCost { display: block !important; }
+      .cost-banner.show {
+        display: grid !important;
+        background: #faf7f2 !important;
+        color: #1c1917 !important;
+        border: 1px solid #8c3116;
+        margin-bottom: 10px;
+        padding: 8px 10px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .cost-banner.show .cost-stat small { color: #6b5e53 !important; }
+      .print-sec-title {
+        font-size: 11px;
+        font-weight: 800;
+        color: #6b220d;
+        border-bottom: 1.5px solid #8c3116;
+        padding-bottom: 3px;
+        margin: 8px 0 6px;
+        text-transform: uppercase;
+      }
+      table { font-size: 9.5px; }
+      th {
+        background: #6b220d !important;
+        color: #fff !important;
+        padding: 5px 6px;
+        font-size: 9px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      td { padding: 4px 6px; border-bottom: 1px solid #ddd; }
+      tr.weighed td, tr.weighed td strong, tr.weighed td .qty-strong {
+        background: #fff !important;
+        color: #111 !important;
+        text-decoration: none !important;
+      }
+      .tick-box { display: none; }
+      .chk-cell::after { content: "☐"; font-size: 12px; color: #333; }
+      .rate-input { border: none; background: transparent; padding: 0; width: auto; font-size: 9.5px; }
+
+      #kwathaScreenWrap { display: none !important; }
+      #kwathaPrintGrid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      #kwathaPrintGrid table { font-size: 8.8px; }
+      #kwathaPrintGrid td, #kwathaPrintGrid th { padding: 3.5px 5px; }
+
+      footer {
+        margin-top: 10px;
+        padding: 8px 0 0;
+        border-top: 1.5px solid #8c3116;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22c4-2 7-6 7-11a7 7 0 1 0-14 0c0 5 3 9 7 11Z"/>
+            <path d="M12 22V9"/>
+            <path d="M12 14l4-3"/>
+            <path d="M12 12l-3.5-2.5"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="hdrTitle">PrashMana — Classical Chyavanprash Calculator</h1>
+          <p id="hdrSubtitle">Where Classical Mana Meets Modern Precision</p>
+        </div>
+      </div>
+
+      <div class="header-controls no-print">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="langEn" onclick="setLang('en')">English</button>
+          <button type="button" class="lang-btn" id="langHi" onclick="setLang('hi')">हिन्दी</button>
+          <button type="button" class="lang-btn" id="langGu" onclick="setLang('gu')">ગુજરાતી</button>
+        </div>
+        <div class="action-group">
+          <button class="btn btn-help" id="btnHelp" onclick="openHelpModal()">❓ How to Use</button>
+          <button class="btn btn-wa" id="btnWa" onclick="shareWhatsApp()">📲 WhatsApp</button>
+          <button class="btn btn-outline" id="btnCopy" onclick="copySummary()">📋 Copy</button>
+          <button class="btn btn-primary" id="btnPrint" onclick="window.print()">🖨️ Print / PDF</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="studio-shell">
+    <!-- Print-Only BMR Header -->
+    <div class="print-only bmr-header" id="bmrPrintHeader"></div>
+
+    <!-- LEFT STICKY CONTROL PANEL -->
+    <aside class="control-panel no-print">
+      <div class="panel-head">
+        <h2 id="panelTitle">Batch Controls</h2>
+      </div>
+      <div class="panel-body">
+
+        <!-- Classical Reference (Clean Samhita names only) -->
+        <div>
+          <div class="seg-label" id="lblRef">Classical Reference</div>
+          <div class="seg-grid" role="radiogroup" aria-label="Classical Reference">
+            <button type="button" class="seg-btn active" id="btnSharang" onclick="setRef('sharangadhara')">
+              <strong id="refSharangTitle">Sharangadhara Samhita</strong>
+            </button>
+            <button type="button" class="seg-btn" id="btnCharaka" onclick="setRef('charaka')">
+              <strong id="refCharakaTitle">Charaka Samhita</strong>
+            </button>
+          </div>
+        </div>
+
+        <!-- Reverse Mode Switch -->
+        <div>
+          <div class="seg-label" id="lblCalcMode">Calculation Basis</div>
+          <div class="mode-switch" role="radiogroup" aria-label="Calculation Mode">
+            <button type="button" class="mode-btn active" id="modeAmla" onclick="setCalcMode('amla')">By Amalaki Weight</button>
+            <button type="button" class="mode-btn" id="modeYield" onclick="setCalcMode('yield')">By Target Yield</button>
+          </div>
+        </div>
+
+        <!-- Primary Weight Input + Quick Presets -->
+        <div class="field">
+          <label for="mainWeight" id="lblMainWeight">Total Fresh Amalaki Weight (kg)</label>
+          <input type="number" id="mainWeight" value="25" min="0.5" step="0.5" oninput="calculate()" />
+          <div class="preset-row" id="presetRow">
+            <button type="button" class="preset-chip" data-val="5" onclick="applyPreset(5)">5 kg</button>
+            <button type="button" class="preset-chip" data-val="10" onclick="applyPreset(10)">10 kg</button>
+            <button type="button" class="preset-chip active" data-val="25" onclick="applyPreset(25)">25 kg</button>
+            <button type="button" class="preset-chip" data-val="50" onclick="applyPreset(50)">50 kg</button>
+          </div>
+        </div>
+
+        <!-- Average Weight of 1 Amalaki -->
+        <div class="field">
+          <label for="amlaAvg" id="lblAmlaAvg">Average Weight of 1 Amalaki (g)</label>
+          <input type="number" id="amlaAvg" value="12" min="3" max="60" step="0.5" oninput="calculate()" />
+        </div>
+
+        <!-- Compact 10-Fruit Helper -->
+        <div class="inline-helper">
+          <span id="lblTenAmla">10 Amalaki weight (g):</span>
+          <input type="number" id="tenAmlaInput" placeholder="120" min="30" max="600" oninput="applyTenAmla()" />
+        </div>
+
+        <!-- Chaturjata Rule -->
+        <div class="field">
+          <label for="chaturRule" id="lblChatur">Chaturjata Proportion</label>
+          <select id="chaturRule" onchange="calculate()">
+            <option value="combined" id="optChaturComb" selected>1 Pala Combined (Classical)</option>
+            <option value="each" id="optChaturEach">1 Pala Each (AFI)</option>
+          </select>
+        </div>
+
+        <!-- Optional Costing Estimator Toggle (Default OFF) -->
+        <label class="cost-toggle-row" for="costToggle">
+          <span id="lblCostToggle">Estimate Cost (₹)</span>
+          <div class="switch">
+            <input type="checkbox" id="costToggle" onchange="toggleCosting()" />
+            <span class="slider"></span>
+          </div>
+        </label>
+
+      </div>
+    </aside>
+
+    <!-- RIGHT TABBED WORKSPACE -->
+    <main class="workspace">
+
+      <!-- KPI Strip -->
+      <section class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label" id="kpiXLbl">Base Unit (1 Pala)</div>
+          <div class="kpi-val" id="kpiX">200.0 g</div>
+          <div class="kpi-sub" id="kpiXSub">Per dry Kwatha drug</div>
+        </div>
+        <div class="kpi" id="kpiAmlaCard">
+          <div class="kpi-label" id="kpiAmlaLbl">Fresh Amalaki</div>
+          <div class="kpi-val" id="kpiAmla">25.0 kg</div>
+          <div class="kpi-sub" id="kpiFruits">~2,083 fresh fruits</div>
+        </div>
+        <div class="kpi" id="kpiYieldCard">
+          <div class="kpi-label" id="kpiYieldLbl">Estimated Yield</div>
+          <div class="kpi-val" id="kpiYield">21.9 kg</div>
+          <div class="kpi-sub" id="kpiBatchSub">4.17 Classical Batches</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label" id="kpiStatusLbl">Calculation Status</div>
+          <div class="kpi-val" style="font-size:0.93rem; margin-top:6px;" id="kpiStatus"></div>
+          <div class="kpi-sub" id="kpiRefLabel">Sharangadhara Samhita</div>
+        </div>
+      </section>
+
+      <!-- Slim Composition Bar + Live Weighing Progress -->
+      <section class="status-strip">
+        <div>
+          <div class="comp-header">
+            <span id="lblCompTitle">Batch Composition Balance</span>
+          </div>
+          <div class="comp-bar" id="compBar" style="margin-top:6px;"></div>
+          <div class="comp-legend" id="compLegend" style="margin-top:7px;"></div>
+        </div>
+        <div class="progress-bar-row">
+          <span class="progress-text" id="progressText">0 / 47 weighed</span>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <button type="button" class="btn-xs" id="btnResetTicks" onclick="resetTicks()" style="display:none;">Reset</button>
+        </div>
+      </section>
+
+      <!-- Optional Cost Summary Banner -->
+      <section class="cost-banner" id="costBanner">
+        <div class="cost-stat">
+          <small id="lblTotCost">Total Batch Cost</small>
+          <strong id="valTotCost">₹0</strong>
+        </div>
+        <div class="cost-stat">
+          <small id="lblPerKgCost">Cost per kg</small>
+          <strong id="valPerKgCost">₹0 / kg</strong>
+        </div>
+        <div class="cost-stat">
+          <small id="lblPer500Cost">Cost per 500 g Jar</small>
+          <strong id="valPer500Cost">₹0</strong>
+        </div>
+      </section>
+
+      <!-- Main Tabbed Workspace Card -->
+      <section class="tab-card">
+        <nav class="tab-nav no-print" role="tablist">
+          <button type="button" class="tab-btn active" id="tabMaster" onclick="switchTab('master')">
+            <span id="tabMasterLbl">Master Weighing Sheet</span>
+            <span class="tab-count" id="tabMasterCount">11</span>
+          </button>
+          <button type="button" class="tab-btn" id="tabKwatha" onclick="switchTab('kwatha')">
+            <span id="tabKwathaLbl">36 Kwatha Dravyas</span>
+            <span class="tab-count">36</span>
+          </button>
+          <button type="button" class="tab-btn hidden" id="tabCost" onclick="switchTab('cost')">
+            <span id="tabCostLbl">Cost Estimator (₹)</span>
+          </button>
+        </nav>
+
+        <!-- TAB 1: MASTER WEIGHING SHEET -->
+        <div class="tab-pane active" id="paneMaster">
+          <div class="print-only print-sec-title" id="printMasterTitle">1. Master Batch Weighing Sheet</div>
+          <div class="pane-toolbar no-print">
+            <span class="sub" id="masterSubtitle">Sharangadhara Samhita • Tap checkbox as each ingredient is weighed</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="chk-cell" title="Weighed">✓</th>
+                  <th id="thStage">Stage</th>
+                  <th id="thIng">Ingredient</th>
+                  <th id="thRatio">Classical Measure</th>
+                  <th class="num" id="thQtyG">Qty (g / mL)</th>
+                  <th class="num" id="thQtyKg">Qty (kg / L)</th>
+                  <th id="thNote">Pharmaceutical Checkpoint</th>
+                </tr>
+              </thead>
+              <tbody id="masterTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: 36 KWATHA DRAVYAS -->
+        <div class="tab-pane" id="paneKwatha">
+          <div class="print-only print-sec-title" id="printKwathaTitle">2. Classical 36 Kwatha Dravyas</div>
+          <div class="pane-toolbar no-print">
+            <span class="sub" id="sec3Sub">Select Dry or Fresh for each drug (Ardra &amp; Nitya-Ardra rules applied automatically)</span>
+            <div class="kwatha-controls">
+              <input type="text" class="search-box" id="drugSearch" placeholder="Search drug..." oninput="renderKwatha()" />
+              <button type="button" class="btn-xs" id="btnAllDry" onclick="setAllForm('Dry')">All Dry</button>
+              <button type="button" class="btn-xs" id="btnDefFresh" onclick="resetDefaultForms()">Default Fresh</button>
+            </div>
+          </div>
+          <div class="table-wrap" id="kwathaScreenWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="chk-cell" title="Weighed">✓</th>
+                  <th>#</th>
+                  <th id="thKName">Classical Drug &amp; Botanical Name</th>
+                  <th id="thKNote">Part / Pratinidhi</th>
+                  <th id="thKForm">Form</th>
+                  <th class="num" id="thKG">Qty (g)</th>
+                  <th class="num" id="thKKg">Qty (kg)</th>
+                </tr>
+              </thead>
+              <tbody id="kwathaTableBody"></tbody>
+            </table>
+          </div>
+          <!-- Print-Only Compact 2-Column Kwatha Grid -->
+          <div class="print-only" id="kwathaPrintGrid"></div>
+        </div>
+
+        <!-- TAB 3: OPTIONAL COST ESTIMATOR -->
+        <div class="tab-pane" id="paneCost">
+          <div class="print-only print-sec-title" id="printCostTitle">3. Raw Material Cost Estimate (₹)</div>
+          <div class="pane-toolbar no-print">
+            <span class="sub" id="costSub">Edit local market rates (₹/kg) to calculate batch and per-kg cost</span>
+            <button type="button" class="btn-xs" id="btnResetRates" onclick="resetRates()">Default Rates</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th id="thCIng">Raw Material Group</th>
+                  <th class="num" id="thCQty">Batch Qty (kg)</th>
+                  <th class="num" id="thCRate">Rate (₹ / kg)</th>
+                  <th class="num" id="thCTot">Line Cost (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="costTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- HOW TO USE MODAL -->
+  <div class="modal-backdrop no-print" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" onclick="backdropClose(event)">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="helpTitle">How to Use PrashMana</h3>
+        <button type="button" class="modal-close" aria-label="Close" onclick="closeHelpModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <ol class="step-list" id="helpSteps"></ol>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="btnHelpClose" onclick="closeHelpModal()">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACADEMIC CITATION & FEEDBACK STRIP -->
+  <section class="academic-strip no-print" aria-label="Citation and Feedback">
+    <div class="cite-card">
+      <div class="strip-head">
+        <h3 id="citeTitle">How to Cite</h3>
+        <button type="button" class="btn-xs" id="btnCopyCite" onclick="copyCitation()">📋 Copy Citation</button>
+      </div>
+      <div class="cite-text" id="citeBox"></div>
+    </div>
+
+    <div class="feedback-card">
+      <div class="strip-head">
+        <h3 id="fbTitle">User Feedback</h3>
+      </div>
+      <p class="feedback-desc" id="fbDesc">Using PrashMana in your lab or pharmacy? Share a quick 30-second review to help refine this classical tool for the Ayurveda community.</p>
+      <button type="button" class="btn-feedback" id="btnFeedback" onclick="openFeedback()">📝 Share Feedback</button>
+    </div>
+  </section>
+
+  <!-- SUBTLE SOP & COLLABORATION LINE -->
+  <section class="collab-bar no-print">
+    <div class="collab-inner">
+      <span id="collabText">Crafting classical formulations at scale? For custom Ayurvedic SOPs, standardized pharmacy batch sheets, or RSBK academic collaborations —</span>
+      <button type="button" class="collab-link" id="btnCollab" onclick="openContact()">Connect with Dr. Yagnik Mundadiya →</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="author">Dr. Yagnik Mundadiya - Dept of RSBK (Ayurveda)</div>
+    <div class="disclaimer" id="footerSub">PrashMana Classical Chyavanprash Calculator • Academic &amp; Ayurvedic Pharmacy Standard</div>
+  </footer>
+
+  <div id="toast">Copied</div>
+
+  <script>
+    // =========================================================================
+    // EASY CONFIGURATION — Update these 3 lines with your personal links
+    // =========================================================================
+    const APP_CONFIG = {
+      feedbackFormUrl: "https://forms.gle/YOUR-FEEDBACK-FORM-LINK",
+      contactUrl: "mailto:your.email@example.com?subject=PrashMana%20Custom%20SOP%20%26%20Collaboration",
+      doi: "" // Paste your Zenodo DOI here once generated, e.g. "10.5281/zenodo.1234567"
+    };
+
+    // Silent background shelf-life protection limit for large hybrid fruits
+    const SILENT_CLAMP_G = 12;
+
+    let activeRef = "sharangadhara";
+    let activeLang = "en";
+    let calcMode = "amla";
+    let activeTab = "master";
+    let costingOn = false;
+    const weighedSet = new Set();
+
+    const defaultRates = {
+      amla: 55,
+      kwathaAvg: 240,
+      sharkara: 95,
+      ghrita: 750,
+      taila: 260,
+      madhu: 420,
+      vamsha: 1600,
+      pippali: 950,
+      chaturAvg: 1200
+    };
+    let rates = { ...defaultRates };
+
+    const i18n = {
+      en: {
+        hdrTitle: "PrashMana — Classical Chyavanprash Calculator",
+        hdrSubtitle: "Where Classical Mana Meets Modern Precision",
+        btnHelp: "❓ How to Use",
+        btnWa: "📲 WhatsApp",
+        btnCopy: "📋 Copy",
+        btnPrint: "🖨️ Print / PDF",
+        panelTitle: "Batch Controls",
+        lblRef: "Classical Reference",
+        refSharangTitle: "Sharangadhara Samhita",
+        refCharakaTitle: "Charaka Samhita",
+        lblCalcMode: "Calculation Basis",
+        modeAmla: "By Amalaki Weight",
+        modeYield: "By Target Yield",
+        lblMainAmla: "Total Fresh Amalaki Weight (kg)",
+        lblMainYield: "Target Chyavanprash Yield (kg)",
+        lblAmlaAvg: "Average Weight of 1 Amalaki (g)",
+        lblTenAmla: "10 Amalaki weight (g):",
+        lblChatur: "Chaturjata Proportion",
+        optChaturComb: "1 Pala Combined (Classical)",
+        optChaturEach: "1 Pala Each (AFI)",
+        lblCostToggle: "Estimate Cost (₹)",
+        kpiXLbl: "Base Unit (1 Pala)",
+        kpiXSub: "Per dry Kwatha drug",
+        kpiAmlaLbl: "Fresh Amalaki",
+        kpiAmlaReqLbl: "Required Fresh Amalaki",
+        kpiFruitsFmt: (n) => `~${n} fresh fruits`,
+        kpiYieldLbl: "Estimated Yield",
+        kpiYieldTgtLbl: "Target Finished Yield",
+        kpiBatchFmt: (b) => `${b} Classical Batches`,
+        kpiStatusLbl: "Calculation Status",
+        statusClamped: "Large Amalaki Auto-Protected",
+        statusDirect: "Standard Classical Count",
+        refSharangName: "Sharangadhara Samhita",
+        refCharakaName: "Charaka Samhita",
+        lblCompTitle: "Batch Composition Balance",
+        compLabels: { amla: "Amalaki", sharkara: "Sharkara", sneha: "Sneha", madhu: "Madhu", kwatha: "Kwatha Drugs", prakshepa: "Prakshepa" },
+        progressFmt: (done, tot) => `${done} / ${tot} weighed`,
+        btnResetTicks: "Reset",
+        lblTotCost: "Total Batch Cost",
+        lblPerKgCost: "Cost per kg",
+        lblPer500Cost: "Cost per 500 g Jar",
+        tabMasterLbl: "Master Weighing Sheet",
+        tabKwathaLbl: "36 Kwatha Dravyas",
+        tabCostLbl: "Cost Estimator (₹)",
+        masterSubSuffix: "Tap checkbox as each ingredient is weighed",
+        thStage: "Stage",
+        thIng: "Ingredient",
+        thRatio: "Classical Measure",
+        thQtyG: "Qty (g / mL)",
+        thQtyKg: "Qty (kg / L)",
+        thNote: "Pharmaceutical Checkpoint",
+        sec3Sub: "Select Dry or Fresh for each drug (Ardra & Nitya-Ardra rules applied automatically)",
+        searchPlaceholder: "Search drug...",
+        btnAllDry: "All Dry",
+        btnDefFresh: "Default Fresh",
+        thKName: "Classical Drug & Botanical Name",
+        thKNote: "Part / Pratinidhi",
+        thKForm: "Form",
+        thKG: "Qty (g)",
+        thKKg: "Qty (kg)",
+        dryLbl: "Dry",
+        freshLbl: "Fresh",
+        nityaBadge: "Nitya-Ardra",
+        ardraBadge: "Ardra",
+        totalPrakshepa: "Total Prakshepa Churna",
+        chaturNote: (tot, each) => `Chaturjata total: ${tot} g (${each} g each)`,
+        totalKwatha: (dryC, freshC) => `Total All 36 Kwatha Dravyas (${dryC} Dry • ${freshC} Fresh)`,
+        costSub: "Edit local market rates (₹/kg) to calculate batch and per-kg cost",
+        btnResetRates: "Default Rates",
+        thCIng: "Raw Material Group",
+        thCQty: "Batch Qty (kg)",
+        thCRate: "Rate (₹ / kg)",
+        thCTot: "Line Cost (₹)",
+        costTotalRow: "Total Raw Material Cost",
+        costItems: {
+          amla: "Fresh Amalaki",
+          kwathaAvg: "36 Kwatha Dravyas",
+          sharkara: "Khanda Sharkara",
+          ghrita: "Go-Ghrita",
+          taila: "Tila Taila",
+          madhu: "Madhu",
+          vamsha: "Vamshalochana",
+          pippali: "Pippali",
+          chaturAvg: "Chaturjata"
+        },
+        helpTitle: "How to Use PrashMana",
+        btnHelpClose: "Close",
+        helpSteps: [
+          { title: "Select Reference and Basis", desc: "Choose Sharangadhara Samhita or Charaka Samhita. Then select whether you want to calculate from your fresh Amalaki weight or from a target finished Chyavanprash yield." },
+          { title: "Enter Weight and Fruit Size", desc: "Type the required kg or tap a quick preset (5, 10, 25, 50 kg). Weigh 10 random Amalaki fruits in grams and enter that number in the 10-Amalaki box to set the average fruit weight automatically." },
+          { title: "Automatic Safety for Large Fruits", desc: "When extra-large hybrid fruits are entered, PrashMana automatically protects the proportion of Sharkara and Sneha in the background to maintain proper shelf life and consistency." },
+          { title: "Set Dry or Fresh Kwatha Dravyas", desc: "Open the 36 Kwatha Dravyas tab and switch any locally collected herb to Fresh. Classical Ardra and Nitya-Ardra rules are handled automatically." },
+          { title: "Weigh, Estimate Cost, Print or Share", desc: "Tick checkboxes while weighing in the lab to track progress. Turn on Estimate Cost (₹) when needed, share the formatted batch directly on WhatsApp, or click Print / PDF for a compact 2-page lab batch sheet." }
+        ],
+        printMasterTitle: "1. Master Batch Weighing Sheet",
+        printKwathaTitle: "2. Classical 36 Kwatha Dravyas",
+        printCostTitle: "3. Raw Material Cost Estimate (₹)",
+        bmrFill: "<span><strong>Batch No.:</strong> ________________</span><span><strong>Date:</strong> ______________</span><span><strong>Prepared By:</strong> ________________________</span>",
+        bmrStats: (ref, W, w, X, b, yld) =>
+          `<span><strong>Reference:</strong> ${ref}</span><span><strong>Amalaki:</strong> ${W} kg (Avg ${w} g)</span><span><strong>1 Pala:</strong> ${X} g (${b} Batches)</span><span><strong>Est. Yield:</strong> ~${yld} kg</span>`,
+        citeTitle: "How to Cite",
+        btnCopyCite: "📋 Copy Citation",
+        fbTitle: "Share Your Feedback",
+        fbDesc: "Using PrashMana in your practical lab or pharmacy? Share a quick 30-second review to help strengthen this classical tool for the Ayurveda community.",
+        btnFeedback: "📝 Feedback Form",
+        collabText: "Crafting classical formulations at scale? For custom Ayurvedic SOPs, standardized pharmacy batch sheets, or RSBK academic collaborations —",
+        btnCollab: "Connect with Dr. Yagnik Mundadiya →",
+        toastCiteCopied: "Citation copied!",
+        toastConfigFeedback: "Please add your Google Form link in APP_CONFIG.",
+        toastConfigContact: "Please add your Email or WhatsApp link in APP_CONFIG.",
+        footerSub: "PrashMana Classical Chyavanprash Calculator • Academic & Ayurvedic Pharmacy Standard",
+        toastCopied: "Batch summary copied!",
+        unitG: "g", unitML: "mL", unitKg: "kg", unitL: "L",
+        stages: { base: "1. Base", bharjana: "2. Bharjana", paka: "3. Paka", prakshepa: "4. Prakshepa", sheeta: "5. Sheeta" },
+        masterRows: {
+          amla: { name: "Fresh Amalaki", ratio: "500 Fruits / Batch", note: "Tie in muslin cloth, boil in Kwatha until soft, deseed and sieve pulp" },
+          water: { name: "Kwatha Jala", ratio: "1 Drona", note: "Boil with coarse 36 Kwatha drugs and Amalaki bundle on mild heat" },
+          reduced: { name: "Reduced Kwatha", ratio: "1/4 Drona", note: "Strain cleanly through cotton cloth before adding Sharkara" },
+          ghrita: { name: "Go-Ghrita", ratioS: "12 Pala", ratioC: "6 Pala", note: "Fry sieved Amalaki pulp on mild heat until moisture evaporates" },
+          taila: { name: "Tila Taila", ratioC: "6 Pala", noteC: "Mix with Go-Ghrita for frying Amalaki pulp" },
+          sharkara: { name: "Khanda Sharkara", ratio: "50 Pala", note: "Dissolve in reduced Kwatha and cook to Avaleha Siddhi" },
+          vamsha: { name: "Vamshalochana", ratio: "4 Pala", note: "Fine powder (80–100 mesh); mix thoroughly below 55°C" },
+          pippali: { name: "Pippali Churna", ratio: "2 Pala", note: "Fine powder (80–100 mesh); mix uniformly at lukewarm stage" },
+          twak: { name: "Twak", note: "Chaturjata (80–100 mesh); add below 55°C to retain aroma" },
+          ela: { name: "Ela", note: "Chaturjata (80–100 mesh); add below 55°C to retain aroma" },
+          tejpatra: { name: "Tejpatra", note: "Chaturjata (80–100 mesh); add below 55°C to retain aroma" },
+          nagkeshar: { name: "Nagakeshar", note: "Chaturjata (80–100 mesh); add below 55°C to retain aroma" },
+          madhu: { name: "Madhu", ratio: "6 Pala", note: "Mix only after Avaleha cools completely (<40°C)" },
+          chaturRatioComb: "1/4 Pala (1 Karsha)",
+          chaturRatioEach: "1 Pala"
+        },
+        share: {
+          title: "🌿 *PrashMana — Classical Chyavanprash Batch*",
+          ref: "📖 Reference:", amla: "🍈 Fresh Amalaki:", base: "⚖️ Base Unit (1 Pala):", batches: "Batches",
+          yld: "📦 Estimated Yield:", s1: "*1. Kwatha & Water:*", kwEach: "• 36 Kwatha Dravyas (Dry):", kwEachSuffix: "each",
+          kwTot: "• Total Kwatha Weight:", water: "• Kwatha Jala:", reduceTo: "→ Reduce to",
+          s2: "*2. Base, Sneha & Madhu:*", sharkara: "• Khanda Sharkara:", ghrita: "• Go-Ghrita:", taila: "• Tila Taila:", madhu: "• Madhu (<40°C):",
+          s3: "*3. Prakshepa Churna:*", vamsha: "• Vamshalochana:", pippali: "• Pippali:", chatur: "• Chaturjata (Twak, Ela, Tejpatra, Nagakeshar):",
+          total: "Total", costLine: "💰 Est. Raw Material Cost:", calcBy: "— Calculated via *PrashMana*", link: "🔗 Link:"
+        }
+      },
+      hi: {
+        hdrTitle: "प्रशमान — शास्त्रीय च्यवनप्राश कैलकुलेटर",
+        hdrSubtitle: "शास्त्रीय मान और आधुनिक सटीकता का संगम",
+        btnHelp: "❓ उपयोग विधि",
+        btnWa: "📲 व्हाट्सऐप",
+        btnCopy: "📋 कॉपी",
+        btnPrint: "🖨️ प्रिंट / पीडीएफ",
+        panelTitle: "बैच नियंत्रण",
+        lblRef: "शास्त्रीय संदर्भ",
+        refSharangTitle: "शार्ङ्गधर संहिता",
+        refCharakaTitle: "चरक संहिता",
+        lblCalcMode: "गणना आधार",
+        modeAmla: "आँवले के भार से",
+        modeYield: "लक्ष्य प्राप्ति से",
+        lblMainAmla: "ताजे आँवले का कुल भार (किग्रा)",
+        lblMainYield: "लक्ष्य च्यवनप्राश प्राप्ति (किग्रा)",
+        lblAmlaAvg: "1 आँवले का औसत भार (ग्राम)",
+        lblTenAmla: "10 आँवलों का भार (ग्राम):",
+        lblChatur: "चातुर्जात प्रमाण",
+        optChaturComb: "सम्मिलित 1 पल (शास्त्रीय)",
+        optChaturEach: "प्रत्येक 1 पल (AFI)",
+        lblCostToggle: "लागत अनुमान (₹)",
+        kpiXLbl: "मूल इकाई (1 पल)",
+        kpiXSub: "प्रति शुष्क क्वाथ द्रव्य",
+        kpiAmlaLbl: "ताजा आमलकी",
+        kpiAmlaReqLbl: "आवश्यक ताजा आमलकी",
+        kpiFruitsFmt: (n) => `लगभग ${n} ताजे फल`,
+        kpiYieldLbl: "अनुमानित प्राप्ति",
+        kpiYieldTgtLbl: "लक्ष्य तैयार प्राप्ति",
+        kpiBatchFmt: (b) => `${b} शास्त्रीय बैच`,
+        kpiStatusLbl: "गणना स्थिति",
+        statusClamped: "बड़े आँवले हेतु स्वतः संरक्षित",
+        statusDirect: "मानक शास्त्रीय गणना",
+        refSharangName: "शार्ङ्गधर संहिता",
+        refCharakaName: "चरक संहिता",
+        lblCompTitle: "बैच घटक अनुपात संतुलन",
+        compLabels: { amla: "आमलकी", sharkara: "शर्करा", sneha: "स्नेह", madhu: "मधु", kwatha: "क्वाथ द्रव्य", prakshepa: "प्रक्षेप" },
+        progressFmt: (done, tot) => `${done} / ${tot} तौले गए`,
+        btnResetTicks: "रीसेट",
+        lblTotCost: "कुल बैच लागत",
+        lblPerKgCost: "प्रति किग्रा लागत",
+        lblPer500Cost: "प्रति 500 ग्राम जार",
+        tabMasterLbl: "मुख्य तौल तालिका",
+        tabKwathaLbl: "36 क्वाथ द्रव्य",
+        tabCostLbl: "लागत अनुमान (₹)",
+        masterSubSuffix: "प्रत्येक द्रव्य तौलने के बाद टिक करें",
+        thStage: "चरण",
+        thIng: "द्रव्य",
+        thRatio: "शास्त्रीय मान",
+        thQtyG: "मात्रा (ग्राम / मि.ली.)",
+        thQtyKg: "मात्रा (किग्रा / लीटर)",
+        thNote: "निर्माण निर्देश",
+        sec3Sub: "प्रत्येक द्रव्य के लिए शुष्क या आर्द्र चुनें (आर्द्र एवं नित्यार्द्र नियम स्वतः लागू)",
+        searchPlaceholder: "द्रव्य खोजें...",
+        btnAllDry: "सभी शुष्क",
+        btnDefFresh: "मानक आर्द्र",
+        thKName: "शास्त्रीय द्रव्य एवं वानस्पतिक नाम",
+        thKNote: "प्रयोज्यांग / प्रतिनिधि",
+        thKForm: "अवस्था",
+        thKG: "मात्रा (ग्राम)",
+        thKKg: "मात्रा (किग्रा)",
+        dryLbl: "शुष्क",
+        freshLbl: "आर्द्र",
+        nityaBadge: "नित्यार्द्र",
+        ardraBadge: "आर्द्र",
+        totalPrakshepa: "कुल प्रक्षेप चूर्ण",
+        chaturNote: (tot, each) => `चातुर्जात कुल: ${tot} ग्राम (प्रत्येक ${each} ग्राम)`,
+        totalKwatha: (dryC, freshC) => `कुल 36 क्वाथ द्रव्य योग (${dryC} शुष्क • ${freshC} आर्द्र)`,
+        costSub: "कुल एवं प्रति किग्रा लागत जानने हेतु स्थानीय बाजार दर (₹/किग्रा) दर्ज करें",
+        btnResetRates: "मानक दरें",
+        thCIng: "कच्ची सामग्री वर्ग",
+        thCQty: "बैच मात्रा (किग्रा)",
+        thCRate: "दर (₹ / किग्रा)",
+        thCTot: "कुल राशि (₹)",
+        costTotalRow: "कुल कच्ची सामग्री लागत",
+        costItems: {
+          amla: "ताजा आमलकी",
+          kwathaAvg: "36 क्वाथ द्रव्य",
+          sharkara: "खंड शर्करा",
+          ghrita: "गो-घृत",
+          taila: "तिल तैल",
+          madhu: "मधु",
+          vamsha: "वंशलोचन",
+          pippali: "पिप्पली",
+          chaturAvg: "चातुर्जात"
+        },
+        helpTitle: "प्रशमान का उपयोग कैसे करें",
+        btnHelpClose: "बंद करें",
+        helpSteps: [
+          { title: "संहिता और गणना आधार चुनें", desc: "अपनी आवश्यकता के अनुसार शार्ङ्गधर संहिता या चरक संहिता चुनें। फिर तय करें कि गणना ताजे आँवले के भार से करनी है या तैयार च्यवनप्राश के लक्ष्य भार से।" },
+          { title: "कुल भार और आँवले का औसत वजन दर्ज करें", desc: "किग्रा में भार लिखें या त्वरित बटन (5, 10, 25, 50 किग्रा) चुनें। कोई भी 10 आँवले तौलकर उनका कुल ग्राम भार 10-आँवला बॉक्स में लिखें, जिससे 1 आँवले का औसत भार स्वतः भर जाएगा।" },
+          { title: "बड़े आँवलों के लिए स्वतः सुरक्षा", desc: "यदि बाजार से बहुत बड़े आँवले आए हों, तो यह ऐप पृष्ठभूमि में शर्करा और घृत की सुरक्षित मात्रा स्वतः बनाए रखता है ताकि अवलेह खराब न हो।" },
+          { title: "36 क्वाथ द्रव्यों की शुष्क या आर्द्र अवस्था चुनें", desc: "36 क्वाथ द्रव्य टैब में जो औषधि ताजी उपलब्ध हो उसके सामने आर्द्र चुनें। शास्त्रीय आर्द्र एवं नित्यार्द्र नियम स्वतः लागू हो जाते हैं।" },
+          { title: "तौलें, लागत जानें, प्रिंट या साझा करें", desc: "प्रयोगशाला में प्रत्येक द्रव्य तौलते समय बॉक्स पर टिक करते जाएँ। आवश्यकता होने पर लागत अनुमान (₹) चालू करें, व्हाट्सऐप पर भेजें या प्रिंट / पीडीएफ से 2-पेज की प्रयोगशाला शीट निकालें।" }
+        ],
+        printMasterTitle: "1. मुख्य निर्माण तौल तालिका",
+        printKwathaTitle: "2. शास्त्रीय 36 क्वाथ द्रव्य",
+        printCostTitle: "3. कच्ची सामग्री लागत अनुमान (₹)",
+        bmrFill: "<span><strong>बैच क्र.:</strong> ________________</span><span><strong>दिनांक:</strong> ______________</span><span><strong>निर्माता:</strong> ________________________</span>",
+        bmrStats: (ref, W, w, X, b, yld) =>
+          `<span><strong>संदर्भ:</strong> ${ref}</span><span><strong>आमलकी:</strong> ${W} किग्रा (औसत ${w} ग्राम)</span><span><strong>1 पल:</strong> ${X} ग्राम (${b} बैच)</span><span><strong>अनुमानित प्राप्ति:</strong> ~${yld} किग्रा</span>`,
+        citeTitle: "संदर्भ उद्धरण (How to Cite)",
+        btnCopyCite: "📋 उद्धरण कॉपी करें",
+        fbTitle: "अपना सुझाव साझा करें",
+        fbDesc: "क्या आप प्रयोगशाला या फार्मेसी में प्रशमान का उपयोग कर रहे हैं? आयुर्वेद समुदाय के लिए इसे और बेहतर बनाने हेतु 30 सेकंड का फीडबैक दें।",
+        btnFeedback: "📝 फीडबैक फॉर्म",
+        collabText: "शास्त्रीय औषध निर्माण को और व्यवस्थित बनाना चाहते हैं? विशेष आयुर्वेदिक SOP, फार्मेसी बैच शीट या शैक्षणिक सहयोग हेतु —",
+        btnCollab: "डॉ. याग्निक मुंदड़िया से संपर्क करें →",
+        toastCiteCopied: "उद्धरण कॉपी हो गया!",
+        toastConfigFeedback: "कृपया APP_CONFIG में अपना Google Form लिंक जोड़ें।",
+        toastConfigContact: "कृपया APP_CONFIG में अपना ईमेल या व्हाट्सऐप लिंक जोड़ें।",
+        footerSub: "प्रशमान शास्त्रीय च्यवनप्राश कैलकुलेटर • शैक्षणिक एवं प्रामाणिक आयुर्वेदिक औषध निर्माण हेतु",
+        toastCopied: "बैच विवरण कॉपी हो गया!",
+        unitG: "ग्राम", unitML: "मि.ली.", unitKg: "किग्रा", unitL: "लीटर",
+        stages: { base: "1. आधार", bharjana: "2. भर्जन", paka: "3. पाक", prakshepa: "4. प्रक्षेप", sheeta: "5. शीतल" },
+        masterRows: {
+          amla: { name: "ताजा आमलकी", ratio: "500 फल / बैच", note: "वस्त्र की पोटली में बाँधकर क्वाथ में स्वेदन करें, गुठली व रेशे छानकर अलग करें" },
+          water: { name: "क्वाथ जल", ratio: "1 द्रोण", note: "यवकुट 36 क्वाथ द्रव्य व आमलकी पोटली के साथ मंदाग्नि पर उबालें" },
+          reduced: { name: "शेष क्वाथ", ratio: "1/4 द्रोण", note: "शर्करा मिलाने से पहले स्वच्छ सूती वस्त्र से छान लें" },
+          ghrita: { name: "गो-घृत", ratioS: "12 पल", ratioC: "6 पल", note: "छनी हुई आमलकी पिष्टि का मंदाग्नि पर नमी समाप्त होने तक भर्जन करें" },
+          taila: { name: "तिल तैल", ratioC: "6 पल", noteC: "आमलकी पिष्टि के भर्जन हेतु गो-घृत के साथ मिलाएँ" },
+          sharkara: { name: "खंड शर्करा", ratio: "50 पल", note: "छने हुए क्वाथ में घोलकर अवलेह सिद्धि लक्षण आने तक पकाएँ" },
+          vamsha: { name: "वंशलोचन", ratio: "4 पल", note: "सूक्ष्म चूर्ण (80–100 मेश); 55°C से कम तापमान पर मिलाएँ" },
+          pippali: { name: "पिप्पली चूर्ण", ratio: "2 पल", note: "सूक्ष्म चूर्ण (80–100 मेश); गुनगुनी अवस्था में समान रूप से मिलाएँ" },
+          twak: { name: "त्वक्", note: "चातुर्जात (80–100 मेश); सुगंध संरक्षण हेतु 55°C से कम पर मिलाएँ" },
+          ela: { name: "एला", note: "चातुर्जात (80–100 मेश); सुगंध संरक्षण हेतु 55°C से कम पर मिलाएँ" },
+          tejpatra: { name: "तेजपत्र", note: "चातुर्जात (80–100 मेश); सुगंध संरक्षण हेतु 55°C से कम पर मिलाएँ" },
+          nagkeshar: { name: "नागकेशर", note: "चातुर्जात (80–100 मेश); सुगंध संरक्षण हेतु 55°C से कम पर मिलाएँ" },
+          madhu: { name: "मधु", ratio: "6 पल", note: "अवलेह के पूर्णतः शीतल (<40°C) होने के पश्चात् ही मिलाएँ" },
+          chaturRatioComb: "1/4 पल (1 कर्ष)",
+          chaturRatioEach: "1 पल"
+        },
+        share: {
+          title: "🌿 *प्रशमान — शास्त्रीय च्यवनप्राश बैच*",
+          ref: "📖 संदर्भ:", amla: "🍈 ताजा आमलकी:", base: "⚖️ मूल इकाई (1 पल):", batches: "बैच",
+          yld: "📦 अनुमानित प्राप्ति:", s1: "*1. क्वाथ एवं जल:*", kwEach: "• 36 क्वाथ द्रव्य (शुष्क):", kwEachSuffix: "प्रत्येक",
+          kwTot: "• कुल क्वाथ द्रव्य भार:", water: "• क्वाथ जल:", reduceTo: "→ शेष क्वाथ",
+          s2: "*2. आधार, स्नेह एवं मधु:*", sharkara: "• खंड शर्करा:", ghrita: "• गो-घृत:", taila: "• तिल तैल:", madhu: "• मधु (<40°C):",
+          s3: "*3. प्रक्षेप चूर्ण:*", vamsha: "• वंशलोचन:", pippali: "• पिप्पली:", chatur: "• चातुर्जात (त्वक्, एला, तेजपत्र, नागकेशर):",
+          total: "कुल", costLine: "💰 अनुमानित सामग्री लागत:", calcBy: "— *प्रशमान* द्वारा गणना", link: "🔗 लिंक:"
+        }
+      },
+      gu: {
+        hdrTitle: "પ્રશમાન — શાસ્ત્રીય ચ્યવનપ્રાશ કેલ્ક્યુલેટર",
+        hdrSubtitle: "શાસ્ત્રીય માન અને આધુનિક ચોકસાઈનો સંગમ",
+        btnHelp: "❓ ઉપયોગ કેવી રીતે કરવો",
+        btnWa: "📲 વોટ્સએપ",
+        btnCopy: "📋 કોપી",
+        btnPrint: "🖨️ પ્રિન્ટ / પીડીએફ",
+        panelTitle: "બેચ નિયંત્રણ",
+        lblRef: "શાસ્ત્રીય સંદર્ભ",
+        refSharangTitle: "શાર્ઙ્ગધર સંહિતા",
+        refCharakaTitle: "ચરક સંહિતા",
+        lblCalcMode: "ગણતરી આધાર",
+        modeAmla: "આમળાના વજનથી",
+        modeYield: "લક્ષ્ય ઉત્પાદનથી",
+        lblMainAmla: "તાજા આમળાનું કુલ વજન (કિલો)",
+        lblMainYield: "લક્ષ્ય ચ્યવનપ્રાશ ઉત્પાદન (કિલો)",
+        lblAmlaAvg: "1 આમળાનું સરેરાશ વજન (ગ્રામ)",
+        lblTenAmla: "10 આમળાનું વજન (ગ્રામ):",
+        lblChatur: "ચાતુર્જાત પ્રમાણ",
+        optChaturComb: "કુલ 1 પલ (શાસ્ત્રીય)",
+        optChaturEach: "દરેક 1 પલ (AFI)",
+        lblCostToggle: "ખર્ચ અંદાજ (₹)",
+        kpiXLbl: "મૂળ એકમ (1 પલ)",
+        kpiXSub: "દરેક સૂકા ક્વાથ દ્રવ્ય માટે",
+        kpiAmlaLbl: "તાજા આમળા",
+        kpiAmlaReqLbl: "જરૂરી તાજા આમળા",
+        kpiFruitsFmt: (n) => `અંદાજે ${n} તાજા ફળ`,
+        kpiYieldLbl: "અંદાજિત ઉત્પાદન",
+        kpiYieldTgtLbl: "લક્ષ્ય તૈયાર ઉત્પાદન",
+        kpiBatchFmt: (b) => `${b} શાસ્ત્રીય બેચ`,
+        kpiStatusLbl: "ગણતરી સ્થિતિ",
+        statusClamped: "મોટા આમળા માટે સ્વતઃ સુરક્ષિત",
+        statusDirect: "માનક શાસ્ત્રીય ગણતરી",
+        refSharangName: "શાર્ઙ્ગધર સંહિતા",
+        refCharakaName: "ચરક સંહિતા",
+        lblCompTitle: "બેચ ઘટક પ્રમાણ સંતુલન",
+        compLabels: { amla: "આમળા", sharkara: "શર્કરા", sneha: "સ્નેહ", madhu: "મધ", kwatha: "ક્વાથ દ્રવ્યો", prakshepa: "પ્રક્ષેપ" },
+        progressFmt: (done, tot) => `${done} / ${tot} તોલાયેલ`,
+        btnResetTicks: "રીસેટ",
+        lblTotCost: "કુલ બેચ ખર્ચ",
+        lblPerKgCost: "પ્રતિ કિલો ખર્ચ",
+        lblPer500Cost: "પ્રતિ 500 ગ્રામ જાર",
+        tabMasterLbl: "મુખ્ય વજન પત્રક",
+        tabKwathaLbl: "36 ક્વાથ દ્રવ્યો",
+        tabCostLbl: "ખર્ચ અંદાજ (₹)",
+        masterSubSuffix: "દરેક દ્રવ્ય તોલ્યા બાદ ટીક કરો",
+        thStage: "તબક્કો",
+        thIng: "દ્રવ્ય",
+        thRatio: "શાસ્ત્રીય માપ",
+        thQtyG: "માત્રા (ગ્રામ / મિ.લિ.)",
+        thQtyKg: "માત્રા (કિલો / લિટર)",
+        thNote: "નિર્માણ સૂચના",
+        sec3Sub: "દરેક દ્રવ્ય માટે સૂકું અથવા તાજું પસંદ કરો (આર્દ્ર અને નિત્યાર્દ્ર નિયમો આપમેળે લાગુ)",
+        searchPlaceholder: "દ્રવ્ય શોધો...",
+        btnAllDry: "બધા સૂકા",
+        btnDefFresh: "ધોરણસર તાજા",
+        thKName: "શાસ્ત્રીય દ્રવ્ય અને વનસ્પતિ નામ",
+        thKNote: "પ્રયોજ્યાંગ / પ્રતિનિધિ",
+        thKForm: "સ્વરૂપ",
+        thKG: "માત્રા (ગ્રામ)",
+        thKKg: "માત્રા (કિલો)",
+        dryLbl: "સૂકું",
+        freshLbl: "તાજું",
+        nityaBadge: "નિત્યાર્દ્ર",
+        ardraBadge: "આર્દ્ર",
+        totalPrakshepa: "કુલ પ્રક્ષેપ ચૂર્ણ",
+        chaturNote: (tot, each) => `ચાતુર્જાત કુલ: ${tot} ગ્રામ (દરેક ${each} ગ્રામ)`,
+        totalKwatha: (dryC, freshC) => `કુલ 36 ક્વાથ દ્રવ્યો (${dryC} સૂકા • ${freshC} તાજા)`,
+        costSub: "કુલ અને પ્રતિ કિલો ખર્ચ જાણવા સ્થાનિક બજાર ભાવ (₹/કિલો) દાખલ કરો",
+        btnResetRates: "મૂળ ભાવ",
+        thCIng: "કાચી સામગ્રી જૂથ",
+        thCQty: "બેચ માત્રા (કિલો)",
+        thCRate: "ભાવ (₹ / કિલો)",
+        thCTot: "કુલ રકમ (₹)",
+        costTotalRow: "કુલ કાચી સામગ્રી ખર્ચ",
+        costItems: {
+          amla: "તાજા આમળા",
+          kwathaAvg: "36 ક્વાથ દ્રવ્યો",
+          sharkara: "ખંડ શર્કરા",
+          ghrita: "ગો-ઘૃત",
+          taila: "તિલ તૈલ",
+          madhu: "મધ",
+          vamsha: "વંશલોચન",
+          pippali: "પિપ્પલી",
+          chaturAvg: "ચાતુર્જાત"
+        },
+        helpTitle: "પ્રશમાનનો ઉપયોગ કેવી રીતે કરવો",
+        btnHelpClose: "બંધ કરો",
+        helpSteps: [
+          { title: "સંહિતા અને ગણતરી આધાર પસંદ કરો", desc: "તમારી જરૂરિયાત મુજબ શાર્ઙ્ગધર સંહિતા અથવા ચરક સંહિતા પસંદ કરો. ત્યારબાદ તાજા આમળાના વજનથી ગણતરી કરવી છે કે તૈયાર ચ્યવનપ્રાશના લક્ષ્ય વજનથી તે પસંદ કરો." },
+          { title: "કુલ વજન અને આમળાનું સરેરાશ વજન દાખલ કરો", desc: "કિલોમાં વજન લખો અથવા ઝડપી બટન (5, 10, 25, 50 કિલો) દબાવો. કોઈ પણ 10 આમળા તોલીને તેનું કુલ ગ્રામ વજન 10-આમળા બોક્સમાં લખો, જેથી 1 આમળાનું સરેરાશ વજન આપમેળે સેટ થઈ જશે." },
+          { title: "મોટા આમળા માટે સ્વતઃ સુરક્ષા", desc: "જો બજારમાંથી ખૂબ મોટા આમળા લાવવામાં આવે, તો આ એપ આપમેળે સાકર અને ઘીનું સુરક્ષિત પ્રમાણ જાળવી રાખે છે જેથી ચ્યવનપ્રાશ બગડે નહીં." },
+          { title: "36 ક્વાથ દ્રવ્યોમાં સૂકું કે તાજું પસંદ કરો", desc: "36 ક્વાથ દ્રવ્યો ટેબમાં જે વનસ્પતિ તાજી ઉપલબ્ધ હોય તેની સામે તાજું પસંદ કરો. શાસ્ત્રીય આર્દ્ર અને નિત્યાર્દ્ર નિયમો આપમેળે લાગુ થઈ જાય છે." },
+          { title: "તોલો, ખર્ચ ગણો, પ્રિન્ટ અથવા શેર કરો", desc: "પ્રયોગશાળામાં દરેક દ્રવ્ય તોલતી વખતે ચેકબોક્સ પર ટીક કરો. જરૂર હોય તો ખર્ચ અંદાજ (₹) ચાલુ કરો, વોટ્સએપ પર મોકલો અથવા પ્રિન્ટ / પીડીએફ દ્વારા 2-પેજની લેબ શીટ તૈયાર કરો." }
+        ],
+        printMasterTitle: "1. મુખ્ય નિર્માણ વજન પત્રક",
+        printKwathaTitle: "2. શાસ્ત્રીય 36 ક્વાથ દ્રવ્યો",
+        printCostTitle: "3. કાચી સામગ્રી ખર્ચ અંદાજ (₹)",
+        bmrFill: "<span><strong>બેચ નં.:</strong> ________________</span><span><strong>તારીખ:</strong> ______________</span><span><strong>તૈયાર કરનાર:</strong> ________________________</span>",
+        bmrStats: (ref, W, w, X, b, yld) =>
+          `<span><strong>સંદર્ભ:</strong> ${ref}</span><span><strong>આમળા:</strong> ${W} કિલો (સરેરાશ ${w} ગ્રામ)</span><span><strong>1 પલ:</strong> ${X} ગ્રામ (${b} બેચ)</span><span><strong>અંદાજિત ઉત્પાદન:</strong> ~${yld} કિલો</span>`,
+        citeTitle: "સંદર્ભ ઉલ્લેખ (How to Cite)",
+        btnCopyCite: "📋 સંદર્ભ કોપી કરો",
+        fbTitle: "તમારો અભિપ્રાય આપો",
+        fbDesc: "શું તમે પ્રયોગશાળા કે ફાર્મસીમાં પ્રશમાનનો ઉપયોગ કરી રહ્યા છો? આયુર્વેદ સમુદાય માટે આ સાધનને વધુ ઉત્તમ બનાવવા 30 સેકન્ડનો અભિપ્રાય આપો.",
+        btnFeedback: "📝 ફીડબેક ફોર્મ",
+        collabText: "શાસ્ત્રીય ઔષધ નિર્માણને વધુ વ્યવસ્થિત બનાવવા માંગો છો? વિશિષ્ટ આયુર્વેદિક SOP, ફાર્મસી બેચ શીટ કે શૈક્ષણિક સહયોગ માટે —",
+        btnCollab: "ડૉ. યાજ્ઞિક મુંદડિયાનો સંપર્ક કરો →",
+        toastCiteCopied: "સંદર્ભ કોપી થઈ ગયો!",
+        toastConfigFeedback: "કૃપા કરીને APP_CONFIG માં તમારી Google Form લિંક ઉમેરો.",
+        toastConfigContact: "કૃપા કરીને APP_CONFIG માં તમારો ઈમેલ અથવા વોટ્સએપ લિંક ઉમેરો.",
+        footerSub: "પ્રશમાન શાસ્ત્રીય ચ્યવનપ્રાશ કેલ્ક્યુલેટર • શૈક્ષણિક અને પ્રામાણિક આયુર્વેદિક ઔષધ નિર્માણ માટે",
+        toastCopied: "બેચ વિગત કોપી થઈ ગઈ!",
+        unitG: "ગ્રામ", unitML: "મિ.લિ.", unitKg: "કિલો", unitL: "લિટર",
+        stages: { base: "1. આધાર", bharjana: "2. ભર્જન", paka: "3. પાક", prakshepa: "4. પ્રક્ષેપ", sheeta: "5. શીતળ" },
+        masterRows: {
+          amla: { name: "તાજા આમળા", ratio: "500 ફળ / બેચ", note: "કપડાની પોટલીમાં બાંધી ક્વાથમાં બાફો, ઠળિયા અને રેસા ગાળીને અલગ કરો" },
+          water: { name: "ક્વાથ જળ", ratio: "1 દ્રોણ", note: "યવકુટ 36 ક્વાથ દ્રવ્યો અને આમળાની પોટલી સાથે મંદાગ્નિ પર ઉકાળો" },
+          reduced: { name: "શેષ ક્વાથ", ratio: "1/4 દ્રોણ", note: "સાકર ઉમેરતા પહેલા સ્વચ્છ સુતરાઉ કપડાથી ગાળી લો" },
+          ghrita: { name: "ગો-ઘૃત", ratioS: "12 પલ", ratioC: "6 પલ", note: "ગાળેલી આમળાની પિષ્ટિને મંદાગ્નિ પર ભેજ ઊડે ત્યાં સુધી શેકો" },
+          taila: { name: "તિલ તૈલ", ratioC: "6 પલ", noteC: "આમળાની પિષ્ટિ શેકવા માટે ગો-ઘૃત સાથે ભેળવો" },
+          sharkara: { name: "ખંડ શર્કરા", ratio: "50 પલ", note: "ગાળેલા ક્વાથમાં ઓગાળી અવલેહ સિદ્ધિ લક્ષણ આવે ત્યાં સુધી પકવો" },
+          vamsha: { name: "વંશલોચન", ratio: "4 પલ", note: "સૂક્ષ્મ ચૂર્ણ (80–100 મેશ); 55°C થી નીચા તાપમાને ભેળવો" },
+          pippali: { name: "પિપ્પલી ચૂર્ણ", ratio: "2 પલ", note: "સૂક્ષ્મ ચૂર્ણ (80–100 મેશ); હૂંફાળી અવસ્થામાં એકસરખું ભેળવો" },
+          twak: { name: "ત્વક્", note: "ચાતુર્જાત (80–100 મેશ); સુગંધ જાળવવા 55°C થી નીચે ભેળવો" },
+          ela: { name: "એલા", note: "ચાતુર્જાત (80–100 મેશ); સુગંધ જાળવવા 55°C થી નીચે ભેળવો" },
+          tejpatra: { name: "તેજપત્ર", note: "ચાતુર્જાત (80–100 મેશ); સુગંધ જાળવવા 55°C થી નીચે ભેળવો" },
+          nagkeshar: { name: "નાગકેસર", note: "ચાતુર્જાત (80–100 મેશ); સુગંધ જાળવવા 55°C થી નીચે ભેળવો" },
+          madhu: { name: "મધ", ratio: "6 પલ", note: "અવલેહ સંપૂર્ણ ઠંડુ (<40°C) થયા પછી જ ભેળવો" },
+          chaturRatioComb: "1/4 પલ (1 કર્ષ)",
+          chaturRatioEach: "1 પલ"
+        },
+        share: {
+          title: "🌿 *પ્રશમાન — શાસ્ત્રીય ચ્યવનપ્રાશ બેચ*",
+          ref: "📖 સંદર્ભ:", amla: "🍈 તાજા આમળા:", base: "⚖️ મૂળ એકમ (1 પલ):", batches: "બેચ",
+          yld: "📦 અંદાજિત ઉત્પાદન:", s1: "*1. ક્વાથ અને પાણી:*", kwEach: "• 36 ક્વાથ દ્રવ્યો (સૂકા):", kwEachSuffix: "દરેક",
+          kwTot: "• કુલ ક્વાથ દ્રવ્ય વજન:", water: "• ક્વાથ જળ:", reduceTo: "→ શેષ ક્વાથ",
+          s2: "*2. આધાર, સ્નેહ અને મધ:*", sharkara: "• ખંડ શર્કરા:", ghrita: "• ગો-ઘૃત:", taila: "• તિલ તૈલ:", madhu: "• મધ (<40°C):",
+          s3: "*3. પ્રક્ષેપ ચૂર્ણ:*", vamsha: "• વંશલોચન:", pippali: "• પિપ્પલી:", chatur: "• ચાતુર્જાત (ત્વક્, એલા, તેજપત્ર, નાગકેસર):",
+          total: "કુલ", costLine: "💰 અંદાજિત સામગ્રી ખર્ચ:", calcBy: "— *પ્રશમાન* દ્વારા ગણતરી", link: "🔗 લિંક:"
+        }
+      }
+    };
+
+    // Uniform classical drug names — zero inconsistent brackets; all substitutes cleanly placed in Part / Pratinidhi column
+    const kwathaDrugs = [
+      { id: 1, name: { en: "Bilva", hi: "बिल्व", gu: "બિલ્વ" }, bot: "Aegle marmelos Corr.", note: { en: "Root / Stem Bark", hi: "मूल / काण्डत्वक्", gu: "મૂળ / છાલ" }, nitya: false, form: "Dry" },
+      { id: 2, name: { en: "Agnimantha", hi: "अग्निमंथ", gu: "અગ્નિમંથ" }, bot: "Premna integrifolia Linn.", note: { en: "Root / Stem Bark", hi: "मूल / काण्डत्वक्", gu: "મૂળ / છાલ" }, nitya: false, form: "Dry" },
+      { id: 3, name: { en: "Shyonaka", hi: "श्योनाक", gu: "શ્યોનાક" }, bot: "Oroxylum indicum Vent.", note: { en: "Bark • Substitute: Aralu", hi: "त्वक् • प्रतिनिधि: अरलु", gu: "છાલ • પ્રતિનિધિ: અરલુ" }, nitya: false, form: "Dry" },
+      { id: 4, name: { en: "Kashmarya", hi: "काश्मर्य", gu: "કાશ્મર્ય" }, bot: "Gmelina arborea Linn.", note: { en: "Root / Stem Bark • Gambhari", hi: "मूल / काण्डत्वक् • गंभारी", gu: "મૂળ / છાલ • ગંભારી" }, nitya: false, form: "Dry" },
+      { id: 5, name: { en: "Patala", hi: "पाटला", gu: "પાટલા" }, bot: "Stereospermum suaveolens DC.", note: { en: "Root / Stem Bark", hi: "मूल / काण्डत्वक्", gu: "મૂળ / છાલ" }, nitya: false, form: "Dry" },
+      { id: 6, name: { en: "Shalaparni", hi: "शालपर्णी", gu: "શાલપર્ણી" }, bot: "Desmodium gangeticum DC.", note: { en: "Whole Plant / Root", hi: "पंचांग / मूल", gu: "પંચાંગ / મૂળ" }, nitya: false, form: "Dry" },
+      { id: 7, name: { en: "Prishniparni", hi: "पृश्निपर्णी", gu: "પૃશ્નિપર્ણી" }, bot: "Uraria picta Desv.", note: { en: "Whole Plant / Root", hi: "पंचांग / मूल", gu: "પંચાંગ / મૂળ" }, nitya: false, form: "Dry" },
+      { id: 8, name: { en: "Brihati", hi: "बृहती", gu: "બૃહતી" }, bot: "Solanum indicum Linn.", note: { en: "Whole Plant / Root", hi: "पंचांग / मूल", gu: "પંચાંગ / મૂળ" }, nitya: false, form: "Dry" },
+      { id: 9, name: { en: "Kantakari", hi: "कंटकारी", gu: "કંટકારી" }, bot: "Solanum surattense Burm.f.", note: { en: "Whole Plant", hi: "पंचांग", gu: "પંચાંગ • ભોંયરીંગણી" }, nitya: false, form: "Dry" },
+      { id: 10, name: { en: "Gokshura", hi: "गोक्षुर", gu: "ગોક્ષુર" }, bot: "Tribulus terrestris Linn.", note: { en: "Fruit / Whole Plant", hi: "फल / पंचांग", gu: "ફળ / પંચાંગ • ગોખરુ" }, nitya: false, form: "Dry" },
+      { id: 11, name: { en: "Bala", hi: "बला", gu: "બલા" }, bot: "Sida cordifolia Linn.", note: { en: "Root • Substitute: Atibala", hi: "मूल • प्रतिनिधि: अतिबला", gu: "મૂળ • પ્રતિનિધિ: અતિબલા" }, nitya: false, form: "Dry" },
+      { id: 12, name: { en: "Mudgaparni", hi: "मुद्गपर्णी", gu: "મુદ્ગપર્ણી" }, bot: "Vigna trilobata / Phaseolus trilobus", note: { en: "Whole Plant", hi: "पंचांग", gu: "પંચાંગ" }, nitya: false, form: "Dry" },
+      { id: 13, name: { en: "Mashaparni", hi: "माषपर्णी", gu: "માષપર્ણી" }, bot: "Teramnus labialis Spreng.", note: { en: "Whole Plant", hi: "पंचांग", gu: "પંચાંગ" }, nitya: false, form: "Dry" },
+      { id: 14, name: { en: "Pippali", hi: "पिप्पली", gu: "પિપ્પલી" }, bot: "Piper longum Linn.", note: { en: "Fruit • Kwatha", hi: "फल • क्वाथ हेतु", gu: "ફળ • ક્વાથ માટે" }, nitya: false, form: "Dry" },
+      { id: 15, name: { en: "Karkatashringi", hi: "कर्कटशृंगी", gu: "કર્કટશૃંગી" }, bot: "Pistacia integerrima Stew.", note: { en: "Gall", hi: "कोश", gu: "કોશ • કાકડાશિંગી" }, nitya: false, form: "Dry" },
+      { id: 16, name: { en: "Tamalaki", hi: "तामलकी", gu: "તામલકી" }, bot: "Phyllanthus amarus / niruri", note: { en: "Whole Plant • Bhumyamalaki", hi: "पंचांग • भूमिआमलकी", gu: "પંચાંગ • ભૂમિઆમળા" }, nitya: false, form: "Dry" },
+      { id: 17, name: { en: "Draksha", hi: "द्राक्षा", gu: "દ્રાક્ષા" }, bot: "Vitis vinifera Linn.", note: { en: "Dried Fruit", hi: "शुष्क फल • मुनक्का", gu: "સૂકું ફળ • કાળી દ્રાક્ષ" }, nitya: false, form: "Dry" },
+      { id: 18, name: { en: "Jivanti", hi: "जीवन्ती", gu: "જીવંતી" }, bot: "Leptadenia reticulata W.&A.", note: { en: "Root / Whole Plant • Dodi", hi: "मूल / पंचांग • डोडी", gu: "મૂળ / પંચાંગ • ડોડી" }, nitya: false, form: "Dry" },
+      { id: 19, name: { en: "Pushkaramoola", hi: "पुष्करमूल", gu: "પુષ્કરમૂળ" }, bot: "Inula racemosa Hook.f.", note: { en: "Root • Substitute: Kushtha", hi: "मूल • प्रतिनिधि: कुष्ठ", gu: "મૂળ • પ્રતિનિધિ: કુષ્ઠ" }, nitya: false, form: "Dry" },
+      { id: 20, name: { en: "Agaru", hi: "अगरु", gu: "અગરુ" }, bot: "Aquilaria agallocha Roxb.", note: { en: "Heartwood", hi: "काण्डसार", gu: "કાષ્ઠસાર" }, nitya: false, form: "Dry" },
+      { id: 21, name: { en: "Abhaya", hi: "अभया", gu: "અભયા" }, bot: "Terminalia chebula Retz.", note: { en: "Deseeded Fruit • Haritaki", hi: "बीजरहित फलत्वक् • हरीतकी", gu: "ઠળિયા વગરની છાલ • હરડે" }, nitya: false, form: "Dry" },
+      { id: 22, name: { en: "Amrita", hi: "अमृता", gu: "અમૃતા" }, bot: "Tinospora cordifolia (Willd.)", note: { en: "Stem • Guduchi • Nitya-Ardra", hi: "काण्ड • गुडूची • नित्यार्द्र", gu: "કાંડ • ગળો • નિત્યાર્દ્ર" }, nitya: true, form: "Fresh" },
+      { id: 23, name: { en: "Riddhi", hi: "ऋद्धि", gu: "ઋદ્ધિ" }, bot: "Dioscorea bulbifera Linn.", note: { en: "Tuber • Pratinidhi: Varahikanda", hi: "कन्द • प्रतिनिधि: वाराहीकन्द", gu: "કંદ • પ્રતિનિધિ: વારાહીકંદ" }, nitya: false, form: "Dry" },
+      { id: 24, name: { en: "Jivaka", hi: "जीवक", gu: "જીવક" }, bot: "Pueraria tuberosa DC.", note: { en: "Tuber • Pratinidhi: Vidarikanda", hi: "कन्द • प्रतिनिधि: विदारीकन्द", gu: "કંદ • પ્રતિનિધિ: વિદારીકંદ" }, nitya: false, form: "Dry" },
+      { id: 25, name: { en: "Rishabhaka", hi: "ऋषभक", gu: "ઋષભક" }, bot: "Pueraria tuberosa DC.", note: { en: "Tuber • Pratinidhi: Vidarikanda", hi: "कन्द • प्रतिनिधि: विदारीकन्द", gu: "કંદ • પ્રતિનિધિ: વિદારીકંદ" }, nitya: false, form: "Dry" },
+      { id: 26, name: { en: "Shati", hi: "शटी", gu: "શટી" }, bot: "Hedychium spicatum Ham.", note: { en: "Rhizome • Kachura", hi: "कन्द • कचूर", gu: "કંદ • કચૂરો" }, nitya: false, form: "Dry" },
+      { id: 27, name: { en: "Musta", hi: "मुस्ता", gu: "મુસ્તા" }, bot: "Cyperus rotundus Linn.", note: { en: "Rhizome • Nagarmotha", hi: "कन्द • नागरमोथा", gu: "કંદ • નાગરમોથ" }, nitya: false, form: "Dry" },
+      { id: 28, name: { en: "Punarnava", hi: "पुनर्नवा", gu: "પુનર્નવા" }, bot: "Boerhavia diffusa Linn.", note: { en: "Root / Whole Plant", hi: "मूल / पंचांग", gu: "મૂળ / પંચાંગ • સાટોડી" }, nitya: false, form: "Dry" },
+      { id: 29, name: { en: "Meda", hi: "मेदा", gu: "મેદા" }, bot: "Asparagus racemosus Willd.", note: { en: "Root • Pratinidhi: Shatavari • Nitya-Ardra", hi: "मूल • प्रतिनिधि: शतावरी • नित्यार्द्र", gu: "મૂળ • પ્રતિનિધિ: શતાવરી • નિત્યાર્દ્ર" }, nitya: true, form: "Dry" },
+      { id: 30, name: { en: "Ela", hi: "एला", gu: "એલા" }, bot: "Elettaria cardamomum Maton.", note: { en: "Seed • Kwatha", hi: "बीज • क्वाथ हेतु", gu: "બીજ • ક્વાથ માટે" }, nitya: false, form: "Dry" },
+      { id: 31, name: { en: "Chandana", hi: "चन्दन", gu: "ચંદન" }, bot: "Santalum album Linn.", note: { en: "Heartwood • Shweta Chandana", hi: "काण्डसार • श्वेत चन्दन", gu: "કાષ્ઠસાર • શ્વેત ચંદન" }, nitya: false, form: "Dry" },
+      { id: 32, name: { en: "Utpala", hi: "उत्पल", gu: "ઉત્પલ" }, bot: "Nymphaea stellata / Nelumbo nucifera", note: { en: "Flower • Kamala", hi: "पुष्प • कमल", gu: "પુષ્પ • કમળ" }, nitya: false, form: "Dry" },
+      { id: 33, name: { en: "Vidarikanda", hi: "विदारीकन्द", gu: "વિદારીકંદ" }, bot: "Pueraria tuberosa DC.", note: { en: "Tuber", hi: "कन्द", gu: "કંદ" }, nitya: false, form: "Dry" },
+      { id: 34, name: { en: "Vasa", hi: "वासा", gu: "વાસા" }, bot: "Adhatoda vasica Nees.", note: { en: "Root / Leaf • Nitya-Ardra", hi: "मूल / पत्र • अडूसा • नित्यार्द्र", gu: "મૂળ / પાન • અરડૂસી • નિત્યાર્દ્ર" }, nitya: true, form: "Fresh" },
+      { id: 35, name: { en: "Kakoli", hi: "काकोली", gu: "કાકોલી" }, bot: "Withania somnifera Dunal.", note: { en: "Root • Pratinidhi: Ashwagandha • Nitya-Ardra", hi: "मूल • प्रतिनिधि: अश्वगंधा • नित्यार्द्र", gu: "મૂળ • પ્રતિનિધિ: અશ્વગંધા • નિત્યાર્દ્ર" }, nitya: true, form: "Dry" },
+      { id: 36, name: { en: "Kakanasika", hi: "काकनासिका", gu: "કાકનાસિકા" }, bot: "Martynia annua Linn.", note: { en: "Fruit / Seed", hi: "फल / बीज", gu: "ફળ / બીજ • કાકનાસા" }, nitya: false, form: "Dry" }
+    ];
+
+    function fmt(num, dec = 1) {
+      return Number(num).toLocaleString("en-IN", {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+    }
+
+    function fmtINR(num) {
+      return "₹" + Math.round(num).toLocaleString("en-IN");
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem("prashmana_lang", activeLang);
+        localStorage.setItem("prashmana_ref", activeRef);
+        localStorage.setItem("prashmana_rates", JSON.stringify(rates));
+      } catch (_) {}
+    }
+
+    function loadPrefs() {
+      try {
+        const savedLang = localStorage.getItem("prashmana_lang");
+        if (savedLang && i18n[savedLang]) activeLang = savedLang;
+        const savedRef = localStorage.getItem("prashmana_ref");
+        if (savedRef === "sharangadhara" || savedRef === "charaka") activeRef = savedRef;
+        const savedRates = localStorage.getItem("prashmana_rates");
+        if (savedRates) {
+          const parsed = JSON.parse(savedRates);
+          rates = { ...defaultRates, ...parsed };
+        }
+      } catch (_) {}
+    }
+
+    function setLang(lang) {
+      activeLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("langEn").classList.toggle("active", lang === "en");
+      document.getElementById("langHi").classList.toggle("active", lang === "hi");
+      document.getElementById("langGu").classList.toggle("active", lang === "gu");
+      savePrefs();
+      applyTranslations();
+      calculate();
+    }
+
+    function applyTranslations() {
+      const t = i18n[activeLang];
+      const ids = [
+        "hdrTitle", "hdrSubtitle", "btnHelp", "btnWa", "btnCopy", "btnPrint",
+        "panelTitle", "lblRef", "refSharangTitle", "refCharakaTitle",
+        "lblCalcMode", "modeAmla", "modeYield",
+        "lblAmlaAvg", "lblTenAmla", "lblChatur", "optChaturComb", "optChaturEach", "lblCostToggle",
+        "kpiXLbl", "kpiXSub", "kpiStatusLbl", "lblCompTitle", "btnResetTicks",
+        "lblTotCost", "lblPerKgCost", "lblPer500Cost",
+        "tabMasterLbl", "tabKwathaLbl", "tabCostLbl",
+        "thStage", "thIng", "thRatio", "thQtyG", "thQtyKg", "thNote",
+        "sec3Sub", "btnAllDry", "btnDefFresh", "thKName", "thKNote", "thKForm", "thKG", "thKKg",
+        "costSub", "btnResetRates", "thCIng", "thCQty", "thCRate", "thCTot",
+        "helpTitle", "btnHelpClose",
+        "printMasterTitle", "printKwathaTitle", "printCostTitle", "citeTitle", "btnCopyCite", "fbTitle", "fbDesc", "btnFeedback", "collabText", "btnCollab", "footerSub"
+      ];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t[id];
+      });
+      document.getElementById("drugSearch").placeholder = t.searchPlaceholder;
+      document.getElementById("lblMainWeight").textContent = calcMode === "amla" ? t.lblMainAmla : t.lblMainYield;
+      document.querySelectorAll(".preset-chip").forEach(chip => {
+        chip.textContent = `${chip.dataset.val} ${t.unitKg}`;
+      });
+      document.getElementById("helpSteps").innerHTML = t.helpSteps.map((step, idx) => `
+        <li class="step-item">
+          <span class="step-num">${idx + 1}</span>
+          <div class="step-text">
+            <strong>${step.title}</strong>
+            <p>${step.desc}</p>
+          </div>
+        </li>
+      `).join("");
+    }
+
+    function setRef(ref) {
+      activeRef = ref;
+      document.getElementById("btnSharang").classList.toggle("active", ref === "sharangadhara");
+      document.getElementById("btnCharaka").classList.toggle("active", ref === "charaka");
+      if (ref === "sharangadhara") weighedSet.delete("m_taila");
+      savePrefs();
+      calculate();
+    }
+
+    function setCalcMode(mode) {
+      calcMode = mode;
+      document.getElementById("modeAmla").classList.toggle("active", mode === "amla");
+      document.getElementById("modeYield").classList.toggle("active", mode === "yield");
+      const t = i18n[activeLang];
+      document.getElementById("lblMainWeight").textContent = mode === "amla" ? t.lblMainAmla : t.lblMainYield;
+      calculate();
+    }
+
+    function applyPreset(val) {
+      document.getElementById("mainWeight").value = val;
+      calculate();
+    }
+
+    function applyTenAmla() {
+      const val = parseFloat(document.getElementById("tenAmlaInput").value);
+      if (!isNaN(val) && val >= 30) {
+        document.getElementById("amlaAvg").value = (val / 10).toFixed(1);
+        calculate();
+      }
+    }
+
+    function openHelpModal() {
+      document.getElementById("helpModal").classList.add("show");
+    }
+
+    function closeHelpModal() {
+      document.getElementById("helpModal").classList.remove("show");
+    }
+
+    function backdropClose(e) {
+      if (e.target === document.getElementById("helpModal")) closeHelpModal();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeHelpModal();
+    });
+
+    function toggleCosting() {
+      costingOn = document.getElementById("costToggle").checked;
+      document.getElementById("tabCost").classList.toggle("hidden", !costingOn);
+      document.getElementById("costBanner").classList.toggle("show", costingOn);
+      document.body.classList.toggle("print-with-cost", costingOn);
+      if (costingOn) {
+        switchTab("cost");
+      } else if (activeTab === "cost") {
+        switchTab("master");
+      }
+      calculate();
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ["master", "kwatha", "cost"].forEach(k => {
+        const cap = k.charAt(0).toUpperCase() + k.slice(1);
+        document.getElementById("tab" + cap).classList.toggle("active", k === tab);
+        document.getElementById("pane" + cap).classList.toggle("active", k === tab);
+      });
+    }
+
+    function toggleDrugForm(id, newForm) {
+      const drug = kwathaDrugs.find(d => d.id === id);
+      if (drug) {
+        drug.form = newForm;
+        calculate();
+      }
+    }
+
+    function setAllForm(form) {
+      kwathaDrugs.forEach(d => d.form = form);
+      calculate();
+    }
+
+    function resetDefaultForms() {
+      kwathaDrugs.forEach(d => {
+        d.form = (d.id === 22 || d.id === 34) ? "Fresh" : "Dry";
+      });
+      calculate();
+    }
+
+    function toggleWeighed(key) {
+      if (weighedSet.has(key)) weighedSet.delete(key);
+      else weighedSet.add(key);
+      calculate();
+    }
+
+    function resetTicks() {
+      weighedSet.clear();
+      calculate();
+    }
+
+    function updateRate(key, val) {
+      const num = parseFloat(val);
+      rates[key] = isNaN(num) || num < 0 ? 0 : num;
+      savePrefs();
+      calculate(true);
+    }
+
+    function resetRates() {
+      rates = { ...defaultRates };
+      savePrefs();
+      calculate();
+    }
+
+    function getState() {
+      const inputVal = Math.max(0.5, parseFloat(document.getElementById("mainWeight").value) || 25);
+      const w = Math.max(3, parseFloat(document.getElementById("amlaAvg").value) || 12);
+      const chaturRule = document.getElementById("chaturRule").value;
+
+      // Silent 12 g background protection for large hybrid Amalaki
+      const wEff = Math.min(w, SILENT_CLAMP_G);
+      const isClamped = w > SILENT_CLAMP_G;
+      const cChatur = chaturRule === "combined" ? 1 : 4;
+
+      let doubledFreshCount = 0;
+      let freshCount = 0;
+      kwathaDrugs.forEach(d => {
+        if (d.form === "Fresh") {
+          freshCount++;
+          if (!d.nitya) doubledFreshCount++;
+        }
+      });
+      const kEff = 36 + doubledFreshCount;
+
+      let W;
+      if (calcMode === "amla") {
+        W = inputVal;
+      } else {
+        const yieldPerKgAmla = 0.95 * (0.28 + (96 / (1000 * wEff)) * (74 + cChatur + 0.12 * kEff));
+        W = inputVal / yieldPerKgAmla;
+      }
+
+      const X = (96 * W) / wEff;
+      const batches = X / 48;
+      const estFruits = Math.round((W * 1000) / w);
+
+      const sharkaraG = 50 * X;
+      const ghritaG = (activeRef === "sharangadhara" ? 12 : 6) * X;
+      const tailaG = (activeRef === "sharangadhara" ? 0 : 6) * X;
+      const madhuG = 6 * X;
+      const vamshaG = 4 * X;
+      const pippaliG = 2 * X;
+      const chaturEachG = (chaturRule === "combined" ? 0.25 : 1) * X;
+      const chaturTotalG = chaturEachG * 4;
+      const totalPrakshepaG = vamshaG + pippaliG + chaturTotalG;
+
+      const waterL = 0.256 * X;
+      const reducedL = 0.064 * X;
+      const totalKwathaG = kEff * X;
+      const totalKwathaKg = totalKwathaG / 1000;
+
+      const nonEvapKg = (sharkaraG + ghritaG + tailaG + madhuG + totalPrakshepaG) / 1000;
+      const estYieldKg = (nonEvapKg + (W * 0.28) + (totalKwathaKg * 0.12)) * 0.95;
+
+      const costBreakdown = [
+        { key: "amla", qtyKg: W },
+        { key: "kwathaAvg", qtyKg: totalKwathaKg },
+        { key: "sharkara", qtyKg: sharkaraG / 1000 },
+        { key: "ghrita", qtyKg: ghritaG / 1000 },
+        ...(activeRef === "charaka" ? [{ key: "taila", qtyKg: tailaG / 1000 }] : []),
+        { key: "madhu", qtyKg: madhuG / 1000 },
+        { key: "vamsha", qtyKg: vamshaG / 1000 },
+        { key: "pippali", qtyKg: pippaliG / 1000 },
+        { key: "chaturAvg", qtyKg: chaturTotalG / 1000 }
+      ].map(item => ({
+        ...item,
+        rate: rates[item.key],
+        lineCost: item.qtyKg * rates[item.key]
+      }));
+
+      const totalCost = costBreakdown.reduce((acc, it) => acc + it.lineCost, 0);
+      const costPerKg = estYieldKg > 0 ? totalCost / estYieldKg : 0;
+      const costPer500 = costPerKg / 2;
+
+      return {
+        inputVal, W, w, wEff, isClamped, X, batches, estFruits, chaturRule,
+        sharkaraG, ghritaG, tailaG, madhuG, vamshaG, pippaliG,
+        chaturEachG, chaturTotalG, totalPrakshepaG,
+        waterL, reducedL, totalKwathaG, totalKwathaKg, freshCount, estYieldKg,
+        costBreakdown, totalCost, costPerKg, costPer500
+      };
+    }
+
+    function calculate(skipCostInputRebuild = false) {
+      const s = getState();
+      const t = i18n[activeLang];
+      const mr = t.masterRows;
+      const refName = activeRef === "sharangadhara" ? t.refSharangName : t.refCharakaName;
+
+      document.querySelectorAll(".preset-chip").forEach(chip => {
+        chip.classList.toggle("active", parseFloat(chip.dataset.val) === s.inputVal);
+      });
+
+      document.getElementById("kpiX").textContent = `${fmt(s.X, 1)} ${t.unitG}`;
+      document.getElementById("kpiAmlaLbl").textContent = calcMode === "yield" ? t.kpiAmlaReqLbl : t.kpiAmlaLbl;
+      document.getElementById("kpiAmla").textContent = `${fmt(s.W, 2)} ${t.unitKg}`;
+      document.getElementById("kpiFruits").textContent = t.kpiFruitsFmt(s.estFruits.toLocaleString("en-IN"));
+      document.getElementById("kpiYieldLbl").textContent = calcMode === "yield" ? t.kpiYieldTgtLbl : t.kpiYieldLbl;
+      document.getElementById("kpiYield").textContent = `${fmt(s.estYieldKg, 1)} ${t.unitKg}`;
+      document.getElementById("kpiBatchSub").textContent = t.kpiBatchFmt(fmt(s.batches, 2));
+      document.getElementById("kpiRefLabel").textContent = refName;
+
+      document.getElementById("kpiAmlaCard").classList.toggle("highlight", calcMode === "yield");
+      document.getElementById("kpiYieldCard").classList.toggle("highlight", calcMode === "amla");
+
+      document.getElementById("kpiStatus").innerHTML = s.isClamped
+        ? `<span class="badge badge-warn">${t.statusClamped}</span>`
+        : `<span class="badge badge-ok">${t.statusDirect}</span>`;
+
+      document.getElementById("masterSubtitle").textContent = `${refName} • ${t.masterSubSuffix}`;
+
+      document.getElementById("bmrPrintHeader").innerHTML =
+        `<div class="bmr-fill-row">${t.bmrFill}</div>` +
+        `<div class="bmr-stats-row">${t.bmrStats(refName, fmt(s.W, 2), fmt(s.w, 1), fmt(s.X, 1), fmt(s.batches, 2), fmt(s.estYieldKg, 1))}</div>`;
+
+      // Slim Composition Bar
+      const compSegments = [
+        { key: "amla", val: s.W, color: "var(--seg-amla)" },
+        { key: "sharkara", val: s.sharkaraG / 1000, color: "var(--seg-sharkara)" },
+        { key: "sneha", val: (s.ghritaG + s.tailaG) / 1000, color: "var(--seg-sneha)" },
+        { key: "madhu", val: s.madhuG / 1000, color: "var(--seg-madhu)" },
+        { key: "kwatha", val: s.totalKwathaKg, color: "var(--seg-kwatha)" },
+        { key: "prakshepa", val: s.totalPrakshepaG / 1000, color: "var(--seg-prakshepa)" }
+      ];
+      const totalSolidInput = compSegments.reduce((a, b) => a + b.val, 0);
+
+      document.getElementById("compBar").innerHTML = compSegments.map(seg => {
+        const pct = totalSolidInput > 0 ? (seg.val / totalSolidInput) * 100 : 0;
+        return `<div class="comp-seg" style="width:${pct.toFixed(2)}%; background:${seg.color};" title="${t.compLabels[seg.key]}: ${pct.toFixed(1)}%"></div>`;
+      }).join("");
+
+      document.getElementById("compLegend").innerHTML = compSegments.map(seg => {
+        const pct = totalSolidInput > 0 ? (seg.val / totalSolidInput) * 100 : 0;
+        return `<span class="legend-item"><span class="legend-dot" style="background:${seg.color};"></span>${t.compLabels[seg.key]} <strong>${pct.toFixed(1)}%</strong></span>`;
+      }).join("");
+
+      // Master Table Rows
+      const chaturRatioLbl = s.chaturRule === "combined" ? mr.chaturRatioComb : mr.chaturRatioEach;
+      const rows = [
+        { key: "m_amla", tickable: true, stage: t.stages.base, name: mr.amla.name, ratio: mr.amla.ratio, g: s.W * 1000, kg: s.W, isLiquid: false, note: mr.amla.note },
+        { key: "m_water", tickable: true, stage: t.stages.base, name: mr.water.name, ratio: mr.water.ratio, g: s.waterL * 1000, kg: s.waterL, isLiquid: true, note: mr.water.note },
+        { key: "m_reduced", tickable: false, stage: t.stages.base, name: mr.reduced.name, ratio: mr.reduced.ratio, g: s.reducedL * 1000, kg: s.reducedL, isLiquid: true, note: mr.reduced.note },
+        { key: "m_ghrita", tickable: true, stage: t.stages.bharjana, name: mr.ghrita.name, ratio: activeRef === "sharangadhara" ? mr.ghrita.ratioS : mr.ghrita.ratioC, g: s.ghritaG, kg: s.ghritaG / 1000, isLiquid: false, note: mr.ghrita.note }
+      ];
+
+      if (activeRef === "charaka") {
+        rows.push({ key: "m_taila", tickable: true, stage: t.stages.bharjana, name: mr.taila.name, ratio: mr.taila.ratioC, g: s.tailaG, kg: s.tailaG / 1000, isLiquid: false, note: mr.taila.noteC });
+      }
+
+      rows.push(
+        { key: "m_sharkara", tickable: true, stage: t.stages.paka, name: mr.sharkara.name, ratio: mr.sharkara.ratio, g: s.sharkaraG, kg: s.sharkaraG / 1000, isLiquid: false, note: mr.sharkara.note },
+        { key: "m_vamsha", tickable: true, stage: t.stages.prakshepa, name: mr.vamsha.name, ratio: mr.vamsha.ratio, g: s.vamshaG, kg: s.vamshaG / 1000, isLiquid: false, note: mr.vamsha.note },
+        { key: "m_pippali", tickable: true, stage: t.stages.prakshepa, name: mr.pippali.name, ratio: mr.pippali.ratio, g: s.pippaliG, kg: s.pippaliG / 1000, isLiquid: false, note: mr.pippali.note },
+        { key: "m_twak", tickable: true, stage: t.stages.prakshepa, name: mr.twak.name, ratio: chaturRatioLbl, g: s.chaturEachG, kg: s.chaturEachG / 1000, isLiquid: false, note: mr.twak.note },
+        { key: "m_ela", tickable: true, stage: t.stages.prakshepa, name: mr.ela.name, ratio: chaturRatioLbl, g: s.chaturEachG, kg: s.chaturEachG / 1000, isLiquid: false, note: mr.ela.note },
+        { key: "m_tejpatra", tickable: true, stage: t.stages.prakshepa, name: mr.tejpatra.name, ratio: chaturRatioLbl, g: s.chaturEachG, kg: s.chaturEachG / 1000, isLiquid: false, note: mr.tejpatra.note },
+        { key: "m_nagkeshar", tickable: true, stage: t.stages.prakshepa, name: mr.nagkeshar.name, ratio: chaturRatioLbl, g: s.chaturEachG, kg: s.chaturEachG / 1000, isLiquid: false, note: mr.nagkeshar.note },
+        { key: "m_madhu", tickable: true, stage: t.stages.sheeta, name: mr.madhu.name, ratio: mr.madhu.ratio, g: s.madhuG, kg: s.madhuG / 1000, isLiquid: false, note: mr.madhu.note }
+      );
+
+      const weighableMasterCount = rows.filter(r => r.tickable).length;
+      document.getElementById("tabMasterCount").textContent = weighableMasterCount;
+
+      document.getElementById("masterTableBody").innerHTML = rows.map(r => {
+        const isTicked = r.tickable && weighedSet.has(r.key);
+        const chkHtml = r.tickable
+          ? `<td class="chk-cell" onclick="toggleWeighed('${r.key}')"><input type="checkbox" class="tick-box" ${isTicked ? "checked" : ""} onclick="event.stopPropagation(); toggleWeighed('${r.key}')" /></td>`
+          : `<td style="text-align:center; color:var(--muted);">↳</td>`;
+        return `
+          <tr class="${isTicked ? "weighed" : ""}">
+            ${chkHtml}
+            <td><span class="stage-pill">${r.stage}</span></td>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.ratio}</td>
+            <td class="num">${fmt(r.g, 1)} ${r.isLiquid ? t.unitML : t.unitG}</td>
+            <td class="num qty-strong">${fmt(r.kg, r.isLiquid ? 2 : 3)} ${r.isLiquid ? t.unitL : t.unitKg}</td>
+            <td style="font-size:0.79rem; color:var(--muted);">${r.note}</td>
+          </tr>
+        `;
+      }).join("") + `
+        <tr class="total-row">
+          <td></td>
+          <td colspan="3">${t.totalPrakshepa}</td>
+          <td class="num">${fmt(s.totalPrakshepaG, 1)} ${t.unitG}</td>
+          <td class="num">${fmt(s.totalPrakshepaG / 1000, 3)} ${t.unitKg}</td>
+          <td style="font-weight:500;">${t.chaturNote(fmt(s.chaturTotalG, 1), fmt(s.chaturEachG, 1))}</td>
+        </tr>
+      `;
+
+      const totalWeighable = weighableMasterCount + 36;
+      const doneCount = weighedSet.size;
+      const pctDone = totalWeighable > 0 ? (doneCount / totalWeighable) * 100 : 0;
+      document.getElementById("progressText").textContent = t.progressFmt(doneCount, totalWeighable);
+      document.getElementById("progressFill").style.width = `${pctDone.toFixed(1)}%`;
+      document.getElementById("btnResetTicks").style.display = doneCount > 0 ? "inline-block" : "none";
+
+      document.getElementById("valTotCost").textContent = fmtINR(s.totalCost);
+      document.getElementById("valPerKgCost").textContent = `${fmtINR(s.costPerKg)} / ${t.unitKg}`;
+      document.getElementById("valPer500Cost").textContent = fmtINR(s.costPer500);
+
+      if (!skipCostInputRebuild) {
+        document.getElementById("costTableBody").innerHTML = s.costBreakdown.map(it => `
+          <tr>
+            <td><strong>${t.costItems[it.key]}</strong></td>
+            <td class="num">${fmt(it.qtyKg, 3)} ${t.unitKg}</td>
+            <td class="num"><input type="number" class="rate-input" min="0" step="10" value="${it.rate}" oninput="updateRate('${it.key}', this.value)" /></td>
+            <td class="num qty-strong" id="costLine_${it.key}">${fmtINR(it.lineCost)}</td>
+          </tr>
+        `).join("") + `
+          <tr class="total-row">
+            <td colspan="3">${t.costTotalRow}</td>
+            <td class="num" id="costLineTotal">${fmtINR(s.totalCost)}</td>
+          </tr>
+        `;
+      } else {
+        s.costBreakdown.forEach(it => {
+          const el = document.getElementById("costLine_" + it.key);
+          if (el) el.textContent = fmtINR(it.lineCost);
+        });
+        const totEl = document.getElementById("costLineTotal");
+        if (totEl) totEl.textContent = fmtINR(s.totalCost);
+      }
+
+      renderKwatha(s);
+    }
+
+    function renderKwatha(stateObj) {
+      const s = stateObj || getState();
+      const t = i18n[activeLang];
+      const query = (document.getElementById("drugSearch").value || "").toLowerCase().trim();
+
+      const filtered = kwathaDrugs.filter(d =>
+        d.name.en.toLowerCase().includes(query) ||
+        d.name.hi.toLowerCase().includes(query) ||
+        d.name.gu.toLowerCase().includes(query) ||
+        d.bot.toLowerCase().includes(query) ||
+        d.note.en.toLowerCase().includes(query) ||
+        d.note[activeLang].toLowerCase().includes(query)
+      );
+
+      let html = filtered.map(d => {
+        const kKey = `k_${d.id}`;
+        const isTicked = weighedSet.has(kKey);
+        const isDoubled = (d.form === "Fresh" && !d.nitya);
+        const qtyG = isDoubled ? 2 * s.X : s.X;
+        const badgeHtml = d.nitya
+          ? ` <span class="badge badge-info">${t.nityaBadge}</span>`
+          : (isDoubled ? ` <span class="badge badge-warn">${t.ardraBadge}</span>` : "");
+
+        return `
+          <tr class="${isTicked ? "weighed" : ""}">
+            <td class="chk-cell" onclick="toggleWeighed('${kKey}')">
+              <input type="checkbox" class="tick-box" ${isTicked ? "checked" : ""} onclick="event.stopPropagation(); toggleWeighed('${kKey}')" />
+            </td>
+            <td><strong>${d.id}</strong></td>
+            <td>
+              <strong>${d.name[activeLang]}</strong>${badgeHtml}<br />
+              <span class="bot-name">${d.bot}</span>
+            </td>
+            <td style="font-size:0.79rem; color:var(--muted);">${d.note[activeLang]}</td>
+            <td>
+              <div class="form-toggle">
+                <button type="button" class="${d.form === 'Dry' ? 'active-dry' : ''}" onclick="toggleDrugForm(${d.id}, 'Dry')">${t.dryLbl}</button>
+                <button type="button" class="${d.form === 'Fresh' ? 'active-fresh' : ''}" onclick="toggleDrugForm(${d.id}, 'Fresh')">${t.freshLbl}</button>
+              </div>
+            </td>
+            <td class="num qty-strong">${fmt(qtyG, 1)} ${t.unitG}</td>
+            <td class="num">${fmt(qtyG / 1000, 3)} ${t.unitKg}</td>
+          </tr>
+        `;
+      }).join("");
+
+      html += `
+        <tr class="total-row">
+          <td></td>
+          <td colspan="4">${t.totalKwatha(36 - s.freshCount, s.freshCount)}</td>
+          <td class="num">${fmt(s.totalKwathaG, 1)} ${t.unitG}</td>
+          <td class="num">${fmt(s.totalKwathaKg, 3)} ${t.unitKg}</td>
+        </tr>
+      `;
+      document.getElementById("kwathaTableBody").innerHTML = html;
+
+      const buildHalfTable = (slice) => `
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18px; text-align:center;">✓</th>
+              <th style="width:20px;">#</th>
+              <th>${t.thIng}</th>
+              <th>${t.thKForm}</th>
+              <th class="num">${t.thKG}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${slice.map(d => {
+              const qtyG = (d.form === "Fresh" && !d.nitya) ? 2 * s.X : s.X;
+              const formTxt = d.form === "Dry" ? t.dryLbl : t.freshLbl;
+              return `<tr>
+                <td class="chk-cell"></td>
+                <td>${d.id}</td>
+                <td><strong>${d.name[activeLang]}</strong></td>
+                <td>${formTxt}</td>
+                <td class="num"><strong>${fmt(qtyG, 1)}</strong></td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+      document.getElementById("kwathaPrintGrid").innerHTML =
+        buildHalfTable(kwathaDrugs.slice(0, 18)) + buildHalfTable(kwathaDrugs.slice(18, 36));
+    }
+
+    function buildShareText() {
+      const s = getState();
+      const t = i18n[activeLang];
+      const sh = t.share;
+      const refName = activeRef === "sharangadhara" ? t.refSharangName : t.refCharakaName;
+      const pageUrl = window.location.href.startsWith("http") ? `\n${sh.link} ${window.location.href}` : "";
+
+      const snehaLine = activeRef === "sharangadhara"
+        ? `${sh.ghrita} *${fmt(s.ghritaG / 1000, 2)} ${t.unitKg}*`
+        : `${sh.ghrita} *${fmt(s.ghritaG / 1000, 2)} ${t.unitKg}*\n${sh.taila} *${fmt(s.tailaG / 1000, 2)} ${t.unitKg}*`;
+
+      const costPart = costingOn
+        ? `\n${sh.costLine} *${fmtINR(s.totalCost)}* (${fmtINR(s.costPerKg)}/${t.unitKg})\n`
+        : "";
+
+      return (
+`${sh.title}
+${sh.ref} ${refName}
+${sh.amla} *${fmt(s.W, 2)} ${t.unitKg}*
+${sh.base} *${fmt(s.X, 1)} ${t.unitG}* (${fmt(s.batches, 2)} ${sh.batches})
+${sh.yld} *~${fmt(s.estYieldKg, 1)} ${t.unitKg}*
+
+${sh.s1}
+${sh.kwEach} *${fmt(s.X, 1)} ${t.unitG}* ${sh.kwEachSuffix}
+${sh.kwTot} ${fmt(s.totalKwathaKg, 2)} ${t.unitKg}
+${sh.water} *${fmt(s.waterL, 1)} ${t.unitL}* ${sh.reduceTo} *${fmt(s.reducedL, 1)} ${t.unitL}*
+
+${sh.s2}
+${sh.sharkara} *${fmt(s.sharkaraG / 1000, 2)} ${t.unitKg}*
+${snehaLine}
+${sh.madhu} *${fmt(s.madhuG / 1000, 2)} ${t.unitKg}*
+
+${sh.s3}
+${sh.vamsha} *${fmt(s.vamshaG, 1)} ${t.unitG}*
+${sh.pippali} *${fmt(s.pippaliG, 1)} ${t.unitG}*
+${sh.chatur} *${fmt(s.chaturEachG, 1)} ${t.unitG}* (${sh.total} ${fmt(s.chaturTotalG, 1)} ${t.unitG})
+${costPart}
+${sh.calcBy}
+*Dr. Yagnik Mundadiya - Dept of RSBK (Ayurveda)*${pageUrl}`
+      );
+    }
+
+    function shareWhatsApp() {
+      const text = encodeURIComponent(buildShareText());
+      window.open(`https://wa.me/?text=${text}`, "_blank");
+    }
+
+    function copySummary() {
+      const text = buildShareText();
+      const t = i18n[activeLang];
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(t.toastCopied));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(t.toastCopied);
+      }
+    }
+
+    function getCitationText() {
+      const doiClean = (APP_CONFIG.doi || "").trim();
+      const baseCite = "Mundadiya Y. D. (2026). PrashMana: Classical Chyavanprash Proportion Calculator (Version 1.0) [Web Application]. Dept. of RSBK (Ayurveda).";
+      if (doiClean) {
+        const doiUrl = doiClean.startsWith("http") ? doiClean : `https://doi.org/${doiClean}`;
+        return `${baseCite} ${doiUrl}`;
+      }
+      if (window.location.href.startsWith("http")) {
+        return `${baseCite} Available at: ${window.location.href.split("?")[0]}`;
+      }
+      return baseCite;
+    }
+
+    function renderCitation() {
+      const box = document.getElementById("citeBox");
+      if (box) box.textContent = getCitationText();
+    }
+
+    function copyCitation() {
+      const text = getCitationText();
+      const t = i18n[activeLang];
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(t.toastCiteCopied));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(t.toastCiteCopied);
+      }
+    }
+
+    function openFeedback() {
+      const url = (APP_CONFIG.feedbackFormUrl || "").trim();
+      const t = i18n[activeLang];
+      if (!url || url.includes("YOUR-FEEDBACK-FORM-LINK")) {
+        showToast(t.toastConfigFeedback);
+        return;
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function openContact() {
+      const url = (APP_CONFIG.contactUrl || "").trim();
+      const t = i18n[activeLang];
+      if (!url || url.includes("your.email@example.com")) {
+        showToast(t.toastConfigContact);
+        return;
+      }
+      if (url.startsWith("mailto:")) {
+        window.location.href = url;
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    // Initialize with saved preferences
+    loadPrefs();
+    document.documentElement.lang = activeLang;
+    document.getElementById("langEn").classList.toggle("active", activeLang === "en");
+    document.getElementById("langHi").classList.toggle("active", activeLang === "hi");
+    document.getElementById("langGu").classList.toggle("active", activeLang === "gu");
+    document.getElementById("btnSharang").classList.toggle("active", activeRef === "sharangadhara");
+    document.getElementById("btnCharaka").classList.toggle("active", activeRef === "charaka");
+    applyTranslations();
+    renderCitation();
+    calculate();
+  </script>
+</body>
+</html>
